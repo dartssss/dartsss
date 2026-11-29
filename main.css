@@ -377,11 +377,11 @@
     padding-top:24px;border-top:1px solid #262626;flex-wrap:wrap;gap:12px;
   }
   .figmalink {
+    width: fit-content;
     font-size:16px;
     font-weight: 700;
     border-bottom:1px solid #444;padding-bottom:3px;
     transition:border-color .2s;
-    margin-top: 18px;
   }
   .figmalink:hover{
     color: var(--gray-text);
@@ -558,7 +558,10 @@
   .case-section strong{color:var(--black);}
 
   .callout{
-    margin:16px 0;padding:22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;padding:22px 24px;
     background:var(--gray-bg);border-radius:16px;
     font-size:15px;color:#3d3d3d;
   }
