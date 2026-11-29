@@ -266,7 +266,7 @@
     position:absolute;left:5px;top:6px;bottom:6px;
     width:1px;background:var(--line);
   }
-  .tl-item{position:relative;padding-bottom:56px;}
+  .tl-item{position:relative;padding-bottom:32px;}
   .tl-item:last-child{padding-bottom:0;}
   .tl-item::before{
     content:'';
