@@ -289,5 +289,19 @@
   if (links.length) links[0].classList.add('active');
 </script>
 
+<script>
+  document.addEventListener('click', function(event) {
+    const element = event.target.closest('[data-metrika-goal]');
+
+    if (!element) return;
+
+    const goal = element.dataset.metrikaGoal;
+
+    if (typeof ym === 'function') {
+      ym(114785650, 'reachGoal', goal);
+    }
+  });
+</script>
+
 </body>
 </html>
