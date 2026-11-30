@@ -193,7 +193,7 @@
         </div>
       </div>
       <div class="resume">
-        <a class="resume-cta" href="documents/CV_Балюк_Дарья.pdf" download>Скачать резюме (PDF)</a>
+        <a class="resume-cta" href="documents/CV_Балюк_Дарья.pdf" data-metrika-goal="download_cv" download>Скачать резюме (PDF)</a>
        <a class="hero-btn secondary" href="documents/CV_Балюк_Дарья.pdf" target="_blank">Посмотреть резюме</a>
        
     </div>
@@ -268,6 +268,19 @@
     </div>
   </div>
 </footer>
+<script>
+  document.addEventListener('click', function(event) {
+    const element = event.target.closest('[data-metrika-goal]');
+
+    if (!element) return;
+
+    const goal = element.dataset.metrikaGoal;
+
+    if (typeof ym === 'function') {
+      ym(114785650, 'reachGoal', goal);
+    }
+  });
+</script>
 
 </body>
 </html>
