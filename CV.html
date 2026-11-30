@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Карточки продукта – портфолио</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <header>
+  <div class="topbar-inner">
+    <a class="back-link" href="index.html"><span class="arrow">←</span>Назад</span></a>
+      <div class="my">
+       <div class="topbar">
+          <a href="index.html#experience">Опыт</a>
+          <a href="index.html#contact">Контакты</a>
+          <a class="btn-resume" href="documents/CV_Балюк_Дарья.pdf" download>Скачать резюме</a>
+       </div>
+       <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+         <span></span><span></span><span></span>
+       </button>
+     </div>
+
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html#othercases">Кейсы</a>
+    <a href="index.html#experience">Опыт</a>
+    <a href="index.html#contact">Контакты</a>
+  </div>
+</header>
+
+<script>
+  const burgerBtn = document.getElementById('burgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burgerBtn.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    burgerBtn.classList.toggle('active', isOpen);
+    burgerBtn.setAttribute('aria-expanded', isOpen);
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      burgerBtn.classList.remove('active');
+      burgerBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
+
+
+
+
+
+<main>
+  <div class="wrap case-hero">
+    <div class="section-label">
+      Резюме
+    </div>
+
+    <div class="pdf-viewer">
+       <iframe
+           src="documents/CV_Балюк_Дарья.pdf"
+           width="100%"
+           height="700"
+           title="Просмотр PDF">
+       </iframe>
+      </div>
+
+      <div class="resume">
+        <a class="resume-cta" href="documents/CV_Балюк_Дарья.pdf" download>Скачать резюме (PDF)</a>
+      
+       
+    </div>
+
+    
+    
+
+    
+
+     
+
+        
+</main>
+<!--<div class="case-footer-nav">
+  
+  <a class="all-cases" href="portfolio.html#cases">← Все кейсы</a>
+  <a href="#">Маржинальная торговля в инвестициях →</a>
+</div>-->
+
+<section id="othercases" class="othercases">
+    <div class="wrap">
+      <div class="section-label">Посмотреть кейсы</div>
+
+      <div class="othercases-grid">
+
+       <a class="othercase-card" href="case-card-component.html">
+          <img src="images/card-product-thumbnail.png" alt="Uralsib main screen card" class="project-card-image ">
+          <div class="othercase-scrim"></div>
+          <div class="othercase-tags">
+            <span class="tag-pill">Design System</span>
+            <span class="tag-pill">Fintech</span>
+          </div>
+          <div class="othercase-content">
+            <div class="othercase-text">
+              <h3>Карточка продукта на главном экране</h3>
+              <p>Единый компонент вместо разрозненных состояний по платформам и продуктам</p>
+            </div>
+            <span class="othercase-cta">
+              <span class="othercase-cta-icon">→</span>
+            </span>
+          </div>
+        </a>
+
+        <a class="othercase-card" href="margin-traiding.html">
+          <img src="images/margin_traiding_thumbnail.png" alt="Uralsib margin traiding" class="project-card-image  margin-traiding">
+          <div class="othercase-scrim"></div>
+          <div class="othercase-tags">
+            <span class="tag-pill">New feature</span>
+            <span class="tag-pill">Fintech</span>
+          </div>
+          <div class="othercase-content">
+            <div class="othercase-text">
+              <h3>Маржинальная торговля в инвестициях</h3>
+              <p>Внедрение фичи во все флоу и отслежиание состояния портфеля</p>
+            </div>
+            <span class="othercase-cta">
+              <span class="othercase-cta-icon">→</span>
+            </span>
+          </div>
+        </a>
+
+         <a class="othercase-card" href="rainguard.html">
+          <img src="images/margin_traiding_thumbnail.png" alt="Uralsib margin traiding" class="project-card-image  margin-traiding">
+          <img src="images/rainguard_thumbnail.png"  alt="Rain Guard project" class="project-card-image">
+          <div class="othercase-scrim"></div>
+          <div class="othercase-tags">
+            <span class="tag-pill">Research</span>
+            <span class="tag-pill">Study project</span>
+          </div>
+          <div class="othercase-content">
+            <div class="othercase-text">
+              <h3>Сервис аренды зонтиков</h3>
+              <p>Учебный проект с полным циклом исследования — от гипотез до финального решения</p>
+            </div>
+            <span class="othercase-cta">
+              <span class="othercase-cta-icon">→</span>
+            </span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+</section>
+
+  
+
+<script>
+  const links = document.querySelectorAll('.case-bar-link');
+  const sections = document.querySelectorAll('.case-section');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const link = document.querySelector(`.case-bar-link[data-target="${entry.target.id}"]`);
+      if (entry.isIntersecting && link) {
+  links.forEach(l => l.classList.remove('active'));
+  link.classList.add('active');
+
+  // Автоматически прокручиваем меню к активному пункту
+  link.scrollIntoView({
+    behavior: 'smooth',
+    inline: 'center',
+    block: 'nearest'
+  });
+}
+    });
+  }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+
+  sections.forEach(section => observer.observe(section));
+
+  // fallback: highlight first section on load
+  if (links.length) links[0].classList.add('active');
+</script>
+
+</body>
+</html>
