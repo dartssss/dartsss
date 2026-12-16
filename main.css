@@ -171,14 +171,12 @@
   /* CASES ver2*/
   
  
-/
+
 /* ==============================
    CASES
 ================================ */
 
-.othercases {
-  border-top: 1px solid var(--line);
-}
+
 
 .othercases-grid {
   display: grid;
@@ -522,7 +520,7 @@
   .skill-list span{
     font-size:14px;font-weight:500;
     padding:9px 16px;
-    border:1px solid var(--line);
+    border:1px solid var(--gray-text);
     border-radius:100px;
     transition:background .2s ease, color .2s ease, border-color .2s ease;
   }
