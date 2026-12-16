@@ -281,7 +281,12 @@
       if (entry.isIntersecting) {
         links.forEach(l => l.classList.remove('active'));
         link.classList.add('active');
-      }
+      // Автоматически прокручиваем меню к активному пункту
+  link.scrollIntoView({
+    behavior: 'smooth',
+    inline: 'center',
+    block: 'nearest'
+  });}
     });
   }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
 
