@@ -167,18 +167,202 @@
     letter-spacing:-0.02em;
   }
 
-  section#experience, section#education{background:var(--gray-bg);}
+  section#othercases, section#skills{background:var(--gray-bg);}
+  /* CASES ver2*/
+  
+ 
+/
+/* ==============================
+   CASES
+================================ */
+
+.othercases {
+  border-top: 1px solid var(--line);
+}
+
+.othercases-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+/* CARD */
+
+.othercase-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  min-height: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #EFEFEF;
+  cursor: pointer;
+}
+
+.othercase-card:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 3px;
+}
+
+/* IMAGE */
+
+.project-card-image {
+  position: relative;
+  display: block;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  height: 0;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .6s cubic-bezier(.22,.61,.36,1);
+}
+
+.othercase-card:hover .project-card-image {
+  transform: scale(1.045);
+}
+
+.margin-traiding {
+  object-position: 75% center;
+}
+
+/* SCRIM */
+
+.othercase-scrim {
+  display: none;
+}
+
+/* TAGS */
+
+.othercase-tags {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  z-index: 3;
+}
+
+.tag-pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.94);
+  color: var(--black);
+  letter-spacing: 0.01em;
+}
+
+/* CONTENT */
+
+.othercase-content {
+  position: relative;
+  flex: 0 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 26px;
+  padding-right: 90px;
+  background: #fff;
+  z-index: 2;
+}
+
+.othercase-text {
+  padding-right: 0;
+}
+
+.othercase-text h3 {
+  font-size: clamp(19px, 2.1vw, 23px);
+  font-weight: 600;
+  color: var(--black);
+  letter-spacing: -0.01em;
+  margin: 0 0 8px;
+  max-width: 340px;
+  line-height: 1.2;
+}
+
+.othercase-text p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--black);
+  max-width: 280px;
+  margin: 0;
+}
+
+/* CTA */
+
+.othercase-cta {
+  position: absolute;
+  right: 26px;
+  bottom: 26px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 100px;
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  cursor: pointer;
+  transition: background .25s ease, color .25s ease;
+}
+
+.othercase-cta-icon {
+  font-size: 18px;
+  transition: transform .3s ease;
+}
+
+.othercase-card:hover .othercase-cta {
+  background: #2c2c2c;
+  color: #fff;
+}
+
+.othercase-card:hover .othercase-cta-icon {
+  transform: rotate(-45deg);
+}
+
+/* MOBILE */
+
+@media (max-width: 720px) {
+  .othercases-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .othercase-card {
+    aspect-ratio: 4 / 4.6;
+  }
+
+  .othercase-content {
+    padding: 22px;
+    padding-right: 86px;
+  }
+
+  .othercase-cta {
+    right: 22px;
+    bottom: 22px;
+  }
+
+  .othercase-tags {
+    top: 18px;
+    left: 18px;
+  }
+}
 
 
-  /* CASES */
+
+  /* CASES 
     .othercases-grid{
     display:grid;
     grid-template-columns:1fr 1fr;
     gap:24px;
   }
-    .othercases{
-    border-top:1px solid var(--line);
-  }
+
 
   .othercase-card{
     position:relative;
@@ -200,7 +384,7 @@
 
   .othercase-scrim{
     position:absolute;inset:0;
-    background:linear-gradient(to top, rgba(10,10,10,0.90) 0%, rgba(10,10,10,0.38) 40%, rgba(10,10,10,0) 62%);
+    /*background:linear-gradient(to top, rgba(10,10,10,0.90) 0%, rgba(10,10,10,0.38) 40%, rgba(10,10,10,0) 62%);
     pointer-events:none;
   }
 
@@ -218,25 +402,27 @@
   }
 
   .othercase-content{
-    position:absolute;left:0;right:0;bottom:0;
+    /*position:absolute;left:0;right:0;bottom:0;
     padding:26px;
     z-index:2;
+    background-color: #fff;
   }
   .othercase-text{padding-right:64px;}
   .othercase-text h3{
     font-size:clamp(19px,2.1vw,23px);
-    font-weight:600;color:#fff;
+    font-weight:600;color:var(--black);
     letter-spacing:-0.01em;margin-bottom:8px;
     max-width:340px;
+    line-height: 120%;
   }
-  .othercase-text p{font-size:14px;color:#cfcfcf;max-width:280px;}
+  .othercase-text p{font-size:14px;color:var(--black);max-width:280px;}
 
   .othercase-cta{
     position:absolute;right:26px;bottom:26px;z-index:3;
     display:flex;align-items:center;justify-content:center;
     height:52px;width:52px;
     border-radius:100px;
-    background:#fff;color:var(--black);
+    background:var(--black);color:var(--white);
     border:none;
     cursor:pointer;
     transition:background .25s ease, color .25s ease;
@@ -245,15 +431,15 @@
     font-size:18px;
     transition:transform .3s ease;
   }
-  .othercase-card:hover .othercase-cta{background:var(--black);color:#fff;}
+  .othercase-card:hover .othercase-cta{background:#2c2c2c;color:#fff;}
   .othercase-card:hover .othercase-cta-icon{transform:rotate(-45deg);}
 
     .project-card-image {
     width: 100%;
-    height: 100%;
+    height: auto;
     object-fit: cover;
     object-position: center;
-  }
+  } */
 
   .margin-traiding{
     object-position: 75% center ;
@@ -301,7 +487,7 @@
   .minor-row span{color:var(--gray-text);min-width:110px;}
  
   .resume{
-    margin-top:40px;
+    margin-top:32px;
     display:flex;gap:14px;flex-wrap:wrap;
   }
 
@@ -327,10 +513,10 @@
 
   /* SKILLS */
   .skills-grid{
-    display:grid;grid-template-columns:1fr 1fr;gap:64px;
+    display:grid;grid-template-columns:1fr 1fr;gap:32px;
   }
   .skills-col h4{
-    font-size:13px;color:var(--gray-text);font-weight:500;margin-bottom:20px;
+    font-size:13px;color:var(--gray-text);font-weight:500;margin-bottom:16px;
   }
   .skill-list{display:flex;flex-wrap:wrap;gap:10px;}
   .skill-list span{
@@ -344,9 +530,9 @@
   
 
   /* EDUCATION */
-  .edu-block{margin-bottom:40px;}
+  .edu-block{margin-bottom:24px;}
   .edu-block:last-child{margin-bottom:0;}
-  .edu-block h4{font-size:13px;color:var(--gray-text);font-weight:500;margin-bottom:16px;}
+  .edu-block h4{font-size:13px;color:var(--gray-text);font-weight:500;margin-bottom:0px;}
   .edu-row{
     display:flex;justify-content:space-between;gap:24px;
     padding:14px 0;border-top:1px solid var(--line);
@@ -364,6 +550,7 @@
     font-size:clamp(32px,5vw,52px);
     font-weight:700;letter-spacing:-0.02em;
     max-width:600px;margin-bottom:24px;
+    line-height: 110%;
   }
   footer p{color:#a8a8a8;font-size:17px;max-width:480px;margin-bottom:48px;}
   .footer-links{display:flex;gap:32px;flex-wrap:wrap;margin-bottom:80px;}
@@ -376,6 +563,25 @@
     display:flex;justify-content:space-between;color:#666;font-size:13px;
     padding-top:24px;border-top:1px solid #262626;flex-wrap:wrap;gap:12px;
   }
+  .footer-contacts{
+    margin-top:12px;
+    margin-bottom:32px;
+    display:flex;gap:14px;flex-wrap:wrap;
+  }
+  .footer-btn{
+    display:inline-flex;align-items:center;
+    padding:14px 26px;
+    border-radius:100px;
+    font-size:15px;font-weight:600;
+    transition:background .2s ease, color .2s ease, border-color .2s ease;
+  }
+
+  .footer-btn.primary{background:var(--white);color:var(--black);}
+  .footer-btn.primary:hover{background:#cfcfcf;}
+  .footer-btn.secondary{border:1px solid var(--white);color:var(--white);}
+  .footer-btn.secondary:hover{background:#3D3D3D;color:var(--white);}
+  
+  
   .figmalink {
     width: fit-content;
     font-size:16px;
@@ -597,11 +803,11 @@
   .section-label{
     font-size:clamp(28px,3.6vw,38px);
     color:var(--black);
-    margin-bottom:48px;
+    margin-bottom:32px;
     font-weight:700;
     letter-spacing:-0.02em;
   }
-  section{padding:90px 0;}
+  section{padding:48px 0;}
 
 
   
