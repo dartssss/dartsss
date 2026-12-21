@@ -473,7 +473,7 @@
     padding-left:16px;position:relative;margin-bottom:8px;
   }
   .tl-item ul li::before{
-    content:'—';position:absolute;left:0;color:var(--gray-text);
+    content:'•';position:absolute;left:0;color:var(--gray-text);
   }
   .tl-minor-list{max-width:680px;}
   .tl-minor-list .minor-row{
