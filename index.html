@@ -327,11 +327,11 @@ document.querySelectorAll('.othercase-card').forEach(card => {
 
   // Запускаем видео только у карточек, в которых оно есть.
   if (!video) return;
+  video.defaultMuted = true;
+  video.muted = true;
 
   card.addEventListener('mouseenter', async () => {
     video.currentTime = 0;
-    video.defaultMuted = true;
-    video.muted = true;
 
     try {
       await video.play();
