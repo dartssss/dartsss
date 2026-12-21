@@ -351,6 +351,40 @@
     left: 18px;
   }
 }
+.project-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+
+.project-card video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+
+.project-video {
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.project-card.is-playing .project-video {
+  opacity: 1;
+}
+
+.project-card.is-playing .project-cover {
+  opacity: 0;
+}
 
 
 

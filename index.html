@@ -117,6 +117,17 @@
 
        <a class="othercase-card" href="case-card-component.html" data-metrika-goal="main_card">
           <img src="images/card-product-thumbnail.png" alt="Uralsib main screen card" class="project-card-image ">
+              <video
+                class="project-video"
+                muted
+                loop
+                playsinline
+                preload="none">
+                  <source
+                    src="images/uralsib-animation.mp4"
+                    type="video/mp4"
+                  >
+              </video>
           <div class="othercase-scrim"></div>
           <div class="othercase-tags">
             <span class="tag-pill">Design System</span>
@@ -304,6 +315,28 @@
       ym(114785650, 'reachGoal', goal);
     }
   });
+</script>
+<script>
+document.querySelectorAll('.project-card-image').forEach(card => {
+  const video = card.querySelector('.project-video');
+
+  card.addEventListener('mouseenter', async () => {
+    video.currentTime = 0;
+
+    try {
+      await video.play();
+      card.classList.add('is-playing');
+    } catch (error) {
+      console.log('Видео не удалось запустить:', error);
+    }
+  });
+
+  card.addEventListener('mouseleave', () => {
+    video.pause();
+    video.currentTime = 0;
+    card.classList.remove('is-playing');
+  });
+});
 </script>
 
 </body>
