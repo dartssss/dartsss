@@ -330,6 +330,8 @@ document.querySelectorAll('.othercase-card').forEach(card => {
 
   card.addEventListener('mouseenter', async () => {
     video.currentTime = 0;
+    video.defaultMudted = true;
+    video.muted = true;
 
     try {
       await video.play();
