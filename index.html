@@ -116,18 +116,23 @@
         </a>
 
        <a class="othercase-card" href="case-card-component.html" data-metrika-goal="main_card">
-          <img src="images/card-product-thumbnail.png" alt="Uralsib main screen card" class="project-card-image ">
-              <video
-                class="project-video"
-                muted
-                loop
-                playsinline
-                preload="none">
-                  <source
-                    src="images/uralsib-animation.mp4"
-                    type="video/mp4"
-                  >
-              </video>
+          <div class="othercase-media">
+            <img
+              src="images/card-product-thumbnail.png"
+              alt="Uralsib main screen card"
+              class="project-card-image"
+            >
+            <video
+              class="project-video"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-hidden="true"
+            >
+              <source src="images/uralsib-animation.mp4" type="video/mp4">
+            </video>
+          </div>
           <div class="othercase-scrim"></div>
           <div class="othercase-tags">
             <span class="tag-pill">Design System</span>
@@ -317,8 +322,11 @@
   });
 </script>
 <script>
-document.querySelectorAll('.project-card-image').forEach(card => {
+document.querySelectorAll('.othercase-card').forEach(card => {
   const video = card.querySelector('.project-video');
+
+  // Запускаем видео только у карточек, в которых оно есть.
+  if (!video) return;
 
   card.addEventListener('mouseenter', async () => {
     video.currentTime = 0;
@@ -327,7 +335,7 @@ document.querySelectorAll('.project-card-image').forEach(card => {
       await video.play();
       card.classList.add('is-playing');
     } catch (error) {
-      console.log('Видео не удалось запустить:', error);
+      console.error('Не удалось запустить видео:', error);
     }
   });
 
