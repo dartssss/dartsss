@@ -7,7 +7,7 @@
   const navigation = demo.querySelector('.margin-demo-scroll-nav');
   // Leave time to read each screen and let the pressed states settle.
   const steps = [
-    { frame: 1, duration: 2100 },
+    { frame: 1, duration: 350 },
     { frame: 2, duration: 850, tap: 'menu' },
     { frame: 3, duration: 2800 },
     { frame: 4, duration: 2800, scroll: true },
@@ -25,7 +25,7 @@
   function updateScroll() {
     const step = steps[index];
     const progress = step.frame >= 5 ? 1 : step.frame === 4 ? Math.max(0, Math.min(1, (elapsed - 200) / 1600)) : 0;
-    // Card 2 starts at y=436 in frame 3 and y=239 in frame 4.
+    // Card 2 starts at y=429 in frame 3 and y=232 in frame 4.
     // The full 197px travel reaches the exact original end state.
     const eased = progress * progress * (3 - 2 * progress);
     content.setAttribute('transform', `translate(0 ${-197 * eased})`);
