@@ -18,3 +18,6 @@ strong,b,h4,h5,h6{font-weight:500}
 .case-image>.case-image-hover{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .1s cubic-bezier(.22,.61,.36,1)}
 @media(hover:hover){.case:hover .case-image-hover.is-ready{opacity:1}}
 .case:focus-visible .case-image-hover.is-ready{opacity:1}
+
+/* Keep image hover interactions on their card or wrapper. */
+main img{pointer-events:none;-webkit-user-drag:none;user-select:none}
