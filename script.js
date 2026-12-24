@@ -22,7 +22,7 @@ document.querySelectorAll('.case-image-hover').forEach(image => {
 });
 
 // Keep touch feedback visible until the preview animation finishes.
-const caseTapDelay = 220;
+const caseTapDelay = 250;
 const reducedCaseMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let pressedCase = null;
 let pressStart = null;
