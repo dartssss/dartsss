@@ -49,6 +49,23 @@
 @media(max-width:760px){.rainguard-page .project-visual{height:auto;overflow:hidden;align-items:flex-end;justify-content:center}.rainguard-cover-art{width:100%;max-width:520px;flex:none}.rainguard-page .case-bar{max-height:none;overflow-y:hidden}.rainguard-page .case-section ul{font-size:18px;line-height:23px}.rainguard-page .callout{padding:16px;border-radius:20px}}
 
 .product-cover-picture{display:block;width:100%;flex:none}
+.margin-demo-stage{position:relative;aspect-ratio:1360/920;overflow:hidden;border-radius:32px;background:#c4f64d;isolation:isolate;clip-path:inset(2px round 32px)}
+.case-section .margin-demo-frame{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;opacity:0;transition:opacity 520ms cubic-bezier(.22,1,.36,1)}
+.case-section .margin-demo-frame.is-active{opacity:1}
+.margin-demo-stage.is-press-transition .margin-demo-frame{transition:none}
+/* Move only the original screen artwork; preserve its fonts and the fixed button. */
+.margin-demo-scroll-art{position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none}
+.margin-demo-stage.has-live-screen:not(.is-scroll-complete) .margin-demo-scroll-art{display:block}
+.margin-demo-stage.has-live-screen .margin-demo-frame{transition:none}
+.margin-demo-tap{position:absolute;width:3.2%;aspect-ratio:1;border:2px solid #fff;border-radius:50%;background:#ffffff55;box-shadow:none;opacity:0;pointer-events:none;transform:translate(-50%,-50%)}
+.margin-demo-stage[data-tap="menu"] .margin-demo-tap{left:54%;top:67%;animation:margin-tap 800ms cubic-bezier(.22,1,.36,1) both}
+.margin-demo-stage[data-tap="connect"] .margin-demo-tap,.margin-demo-stage[data-tap="understood"] .margin-demo-tap{left:50%;top:89.5%;animation:margin-tap 800ms cubic-bezier(.22,1,.36,1) both}
+.margin-demo-footer{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:4px}
+.margin-demo-footer figcaption{margin:0}
+.margin-demo-stage.is-paused *{animation-play-state:paused!important}
+@keyframes margin-tap{0%{opacity:0;scale:1.2}30%{opacity:.85;scale:.9}55%{opacity:.65;scale:.95}100%{opacity:0;scale:1.35}}
+@media(max-width:760px){.margin-demo-stage{border-radius:20px;clip-path:inset(2px round 20px)}}
+@media(prefers-reduced-motion:reduce){.case-section .margin-demo-frame{transition:none}.margin-demo-stage .margin-demo-tap{display:none}}
 @media(max-width:760px){.product-cover-picture{max-width:none}.product-cover-picture .product-cover-art{max-width:none}}
 
 /* Use the entire cover width for the introduction on intermediate screens. */
