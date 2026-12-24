@@ -13,7 +13,11 @@
 
 /* Reserve the active label width so the navigation does not shift during scrolling. */
 .case-bar-link{display:grid;white-space:nowrap}.case-bar-link::before{content:attr(data-label);font-size:20px;font-weight:500;visibility:hidden;grid-area:1/1}.case-bar-link>span{grid-area:1/1}
-@media(max-width:760px){.case-bar-link::before{font-size:16px}}
+@media(max-width:760px){
+  .case-bar{align-items:baseline}
+  .case-bar-link{align-items:baseline;justify-items:center;text-align:center}
+  .case-bar-link::before{font-size:16px}
+}
 
 .project-copy h1,.project-copy>div>p{color:var(--text-on-color)}
 
