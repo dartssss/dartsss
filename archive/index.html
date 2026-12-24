@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дарья Балюк — Product Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="main.css">
+</head>
+<body>
+<span style="display: none;">
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114785650', 'ym');
+
+    ym(114785650, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114785650" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+</span>
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#top">Дарья Балюк</a>
+      <div class="my">
+       <nav>
+          <a href="#othercases">Кейсы</a>
+          <a href="#experience">Опыт</a>
+          <a href="#contact">Контакты</a>
+          <a class="btn-resume" href="documents/CV_Балюк_Дарья.pdf" download>Скачать резюме</a>
+       </nav>
+       <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+         <span></span><span></span><span></span>
+       </button>
+     </div>
+
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#othercases">Кейсы</a>
+    <a href="#experience">Опыт</a>
+    <a href="#contact">Контакты</a>
+  </div>
+</header>
+
+<script>
+  const burgerBtn = document.getElementById('burgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burgerBtn.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    burgerBtn.classList.toggle('active', isOpen);
+    burgerBtn.setAttribute('aria-expanded', isOpen);
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      burgerBtn.classList.remove('active');
+      burgerBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
+
+<main id="top">
+  <div class="wrap hero">
+    <h1>Дарья Балюк – <span class="role">Product Designer</span></h1>
+    <p class="sub">Проектирую сложные цифровые продукты, превращая запутанную логику в понятный пользовательский опыт. Умею видеть продукт целиком, находить неочевидные решения и превращать бизнес-задачи в работающие сценарии. Внимательна к деталям, но всегда держу фокус на главном – ценности продукта.</p>
+    <!---<p class="fact"><strong>1,5 года</strong> веду продуктовые задачи в банке Уралсиб</p>-->
+    <div class="hero-contacts">
+      <a class="hero-btn primary" href="mailto:daria.balyuk@yandex.ru" data-metrika-goal="hero_mail" target="_blank">daria.balyuk@yandex.ru</a>
+      <a class="hero-btn secondary" href="https://t.me/dar_tsss" data-metrika-goal="hero_tg" target="_blank">@dar_tsss</a>
+    </div>
+  </div>
+
+  <section id="othercases" class="othercases">
+    <div class="wrap">
+      <div class="section-label">Кейсы</div>
+
+      <div class="othercases-grid">
+
+         <a class="othercase-card" href="margin-traiding.html" data-metrika-goal="main_margin">
+          <img src="images/margin_traiding_thumbnail.png" alt="Uralsib margin traiding" class="project-card-image  margin-traiding">
+          <div class="othercase-scrim"></div>
+          <div class="othercase-tags">
+            <span class="tag-pill">New feature</span>
+            <span class="tag-pill">Fintech</span>
+          </div>
+          <div class="othercase-content">
+            <div class="othercase-text">
+              <h3>Маржиналка</h3>
+              <p>Интеграция во все флоу и мониторинг портфеля</p>
+            </div>
+            <span class="othercase-cta">
+              <span class="othercase-cta-icon">→</span>
+            </span>
+          </div>
+        </a>
+
+         <a class="othercase-card" href="my-appeals.html" data-metrika-goal="main_appeal">
+          <img src="images/my_appeals_thumbnail.png" alt="Uralsib my appeals" class="project-card-image  margin-traiding">
+          <div class="othercase-scrim"></div>
+          <div class="othercase-tags">
+            <span class="tag-pill">New feature</span>
+            <span class="tag-pill">Fintech</span>
+          </div>
+          <div class="othercase-content">
+            <div class="othercase-text">
+              <h3>Мои обращения</h3>
+              <p>Сервис для отслеживания обращений в банк</p>
+            </div>
+            <span class="othercase-cta">
+              <span class="othercase-cta-icon">→</span>
+            </span>
+          </div>
+        </a>
+
+       <a class="othercase-card" href="case-card-component.html" data-metrika-goal="main_card">
+          <div class="othercase-media">
+            <img
+              src="images/card-product-thumbnail.png"
+              alt="Uralsib main screen card"
+              class="project-card-image"
+            >
+            <video
+              class="project-video"
+              muted
+              loop
+              autoplay
+              playsinline
+              preload="metadata"
+              aria-hidden="true"
+            >
+              <source src="images/uralsib-animation.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="othercase-scrim"></div>
+          <div class="othercase-tags">
+            <span class="tag-pill">Design System</span>
+            <span class="tag-pill">Fintech</span>
+          </div>
+          <div class="othercase-content">
+            <div class="othercase-text">
+              <h3>Карточка продукта</h3>
+              <p>Единый компонент для всех платформ и продуктов</p>
+            </div>
+            <span class="othercase-cta">
+              <span class="othercase-cta-icon">→</span>
+            </span>
+          </div>
+        </a>
+
+       
+
+       <a class="othercase-card" href="rainguard.html" data-metrika-goal="main_rain">
+          <img src="images/rainguard_thumbnail.png"  alt="Rain Guard project" class="project-card-image">
+          <div class="othercase-scrim"></div>
+          <div class="othercase-tags">
+            <span class="tag-pill">Research</span>
+            <span class="tag-pill">Study project</span>
+          </div>
+          <div class="othercase-content">
+            <div class="othercase-text">
+              <h3>Rainguard</h3>
+              <p>Учебный проект с полным циклом исследования</p>
+            </div>
+            <span class="othercase-cta">
+              <span class="othercase-cta-icon">→</span>
+            </span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+</section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-label">Опыт работы</div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-head"><h3>Уралсиб · Product Designer</h3><span>февраль 2025 – сейчас</span></div>
+          <ul>
+            <li>Развивала инвестиции в мобильном банке: запускала новые функции и торговые инструменты</li>
+            <li>Спроектировала инвестиции с нуля для PWA, адаптировав основные инвестиционные сценарии под web</li>
+            <li>Создавала компоненты для своего направления и документацию для разработки</li>
+            
+          </ul>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-head"><h3>SubSweeper · Product Designer</h3><span>август 2024 – февраль 2025</span></div>
+          <ul>
+            <li>Проектировала пользовательские сценарии web-приложения</li>
+            <li>Проводила UX-тесты на интерактивных прототипах и улучшала решения на основе обратной связи</li>
+            <li>Сопровождала дизайн от проработки сценариев до реализации</li>
+          </ul>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-head"><h3>АльтраВита · UX/UI Designer</h3><span>апрель – июль 2024</span></div>
+          <ul>
+            <li>Провела интервью с ЦА, чтобы выявить их страхи, сомнения и барьеры при принятии решения</li>
+            <li>На основе исследования спроектировала сайт: проработала структуру и пользовательские сценарии</li>
+            <li>Сопровождала разработку сайта</li>
+          </ul>
+        </div>
+
+         <div class="tl-item">
+          <div class="tl-head"><h3>Дежурный по бизнесу · UX/UI Designer</h3><span>май – август 2023</span></div>
+          <ul>
+            <li>Проработала сценарий подбора архитектурного проекта, улучшив навигацию по каталогу предложений</li>
+            <li>Разработала каталог из 1000+ проектов: систему фильтрации, поиск, избранное, карточки и детальные страницы</li>
+            <li>Совместно с другими дизайнерами создала новую дизайн-систему</li>
+          </ul>
+        </div>
+
+        <div class="tl-item minor">
+          <div class="tl-head"><h3>Другой опыт</h3></div>
+          <div class="tl-minor-list">
+            <div class="minor-row"><b>ACSY · Дизайнер e-mail рассылок</b><span>июль 2024 – февраль 2025</span></div>
+            <ul>
+            <li>Создала визуальную концепцию email-рассылок для бренда ювелирных украшений</li>
+            <li>Прорабатывала дизайн и верстала на unisender по 1-2 рассылки в неделю</li>
+           
+          </ul>
+          </div>
+        </div>
+      </div>
+      <div class="resume">
+        <a class="resume-cta" href="documents/CV_Балюк_Дарья.pdf" data-metrika-goal="download_cv_exp" download>Скачать резюме (PDF)</a>
+       <a class="hero-btn secondary" href="documents/CV_Балюк_Дарья.pdf" target="_blank" data-metrika-goal="open_cv">Посмотреть резюме</a>
+       
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-label">Навыки</div>
+      <div class="skills-grid">
+        <div class="skills-col">
+          <h4>Хард-скиллы</h4>
+          <div class="skill-list">
+            <span>UX / UI</span>
+            <span>Дизайн-система</span>
+            <span>Дизайн-токены</span>
+            <span>Документация для разработки</span>
+            <span>JTBD / CJM</span>
+            <span>User persona / User flow</span>
+            <span>Работа с гипотезами</span>
+            <span>Адаптивный дизайн</span>
+          </div>
+        </div>
+        <div class="skills-col">
+          <h4>Инструменты</h4>
+          <div class="skill-list">
+            <span>Figma / Figma Variables</span>
+            <span>FigJam</span>
+            <span>Adobe Illustrator / Photoshop</span>
+            <span>Protopie / Principle</span>
+            <span>Notion / Confluence</span>
+            <span>AI в рабочем процессе</span>
+            <span>Tilda</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="section-label">Образование</div>
+
+      <div class="edu-block">
+        
+        <div class="edu-row"><div>НИЯУ МИФИ – Электроника и автоматика физических установок</div><span>2019–2025</span></div>
+      </div>
+
+      <div class="edu-block">
+        <h4>Курсы</h4>
+        <div class="edu-row"><div>Дизайн мобильных и кросс-платформенных приложений – Яндекс Практикум</div><span>2026</span></div>
+        <div class="edu-row"><div>EPAM Designer's Workbook</div><span>2024</span></div>
+        <div class="edu-row"><div>Создание и продвижение IT-продуктов – VK Digital Camp</div><span>2024</span></div>
+        <div class="edu-row"><div>Основы веб-разработки – Цифровая кафедра</div><span>2024</span></div>
+        <div class="edu-row"><div>Веб-дизайнер – Нетология</div><span>2023</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Открыта для новых проектов</h2>
+    <p>Пишите, если нужен дизайнер, который доводит решение от исследования до готового продукта.</p>
+   <div class="footer-contacts">
+      <a class="footer-btn primary" href="mailto:daria.balyuk@yandex.ru" data-metrika-goal="footer_mail" target="_blank">daria.balyuk@yandex.ru</a>
+      <a class="footer-btn secondary" href="https://t.me/dar_tsss" data-metrika-goal="footer_tg" target="_blank">@dar_tsss</a>
+    </div>
+   
+   <!-- <div class="footer-links">
+      <a href="mailto:daria.balyuk@yandex.ru" data-metrika-goal="footer_mail" target="_blank">daria.balyuk@yandex.ru</a>
+      <a href="https://t.me/dar_tsss" data-metrika-goal="footer_tg" target="_blank">@dar_tsss</a>
+
+    </div>-->
+    <div class="footer-bottom">
+      <span>Дарья Балюк</span>
+      <span>Product Designer</span>
+    </div>
+  </div>
+</footer>
+<script>
+  document.addEventListener('click', function(event) {
+    const element = event.target.closest('[data-metrika-goal]');
+
+    if (!element) return;
+
+    const goal = element.dataset.metrikaGoal;
+
+    if (typeof ym === 'function') {
+      ym(114785650, 'reachGoal', goal);
+    }
+  });
+</script>
+<script>
+document.querySelectorAll('.othercase-card').forEach(card => {
+  const video = card.querySelector('.project-video');
+
+  // Запускаем видео только у карточек, в которых оно есть.
+  if (!video) return;
+  video.defaultMuted = true;
+  video.muted = true;
+
+  card.addEventListener('mouseenter', async () => {
+    video.currentTime = 0;
+
+    try {
+      await video.play();
+      card.classList.add('is-playing');
+    } catch (error) {
+      console.error('Не удалось запустить видео:', error);
+    }
+  });
+
+  card.addEventListener('mouseleave', () => {
+    video.pause();
+    video.currentTime = 0;
+    card.classList.remove('is-playing');
+  });
+});
+</script>
+
+</body>
+</html>

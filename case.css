@@ -1,0 +1,62 @@
+/* Back component, default and hover variants from Figma. */
+.back-link{display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
+.back-icon{display:grid;width:24px;height:24px;flex:none;transform:translateY(-1px)}
+.back-icon img{grid-area:1/1}
+.back-icon-hover{visibility:hidden}
+.back-link:hover,.back-link:focus-visible{color:var(--grey)}
+.back-link:hover .back-icon-default,.back-link:focus-visible .back-icon-default{visibility:hidden}
+.back-link:hover .back-icon-hover,.back-link:focus-visible .back-icon-hover{visibility:visible}
+.project-hero{padding-top:64px}.project-cover{display:flex;height:550px;background:#bbf550;border-radius:48px;overflow:hidden}.project-copy{flex:1;min-width:0;padding:24px;display:flex;flex-direction:column;justify-content:space-between}.project-copy .tags{position:static;margin-bottom:24px}.project-copy h1{font-size:40px;line-height:44px;font-weight:700;margin-bottom:4px}.project-copy p{font-size:20px;line-height:24px}.project-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:24px 0 0}.project-meta>div{background:white;border-radius:24px;padding:19px 20px 20px}.project-meta dt{font-size:12px;line-height:16px;font-weight:400;color:#8a8a8a;margin-bottom:2px}.project-meta dd{margin:0;font-size:20px;line-height:24px}.project-visual{width:435px;flex:none;position:relative;overflow:hidden}.project-phone{position:absolute;width:270px;height:394px;bottom:0;left:50%;transform:translateX(-50%);overflow:hidden;border-radius:38px 38px 0 0}.project-phone img{position:absolute;width:504px;height:472px;max-width:none;left:-117px;top:-78px}
+.case-layout{display:grid;grid-template-columns:240px minmax(0,680px);gap:44px;padding:64px 32px 0}.case-bar{position:sticky;top:104px;align-self:start;display:flex;flex-direction:column;gap:2px;margin-bottom:40px}.case-bar-link{display:flex;align-items:center;min-height:40px;font-size:16px;line-height:24px;color:var(--grey);transition:color .25s ease,font-size .25s ease,font-weight .25s ease}.case-bar-link.active{color:var(--ink);font-size:20px;font-weight:500}.case-content{min-width:0}.case-section{display:flex;flex-direction:column;gap:12px;margin-bottom:48px;scroll-margin-top:12px}.case-section h2{font-size:28px;line-height:32px;text-align:left;margin-bottom:8px}.case-section h3{font-size:20px;line-height:32px;margin-bottom:4px}.case-section p{color:var(--grey);font-size:20px;line-height:24px}.case-section strong{font-weight:500;color:var(--ink)}.case-section figure{margin:8px 0 12px}.case-section figure img{width:100%;height:auto;border-radius:32px;border:1px solid var(--line);background:#ededee}.case-section figcaption{font-size:12px;line-height:16px;font-weight:400;color:var(--grey);margin-top:4px}.other-cases{margin-top:24px}.case-page .footer{margin-top:72px}
+@media(max-width:1100px){.case-layout{gap:24px;grid-template-columns:240px minmax(0,1fr);padding-inline:0}.project-visual{width:35%}.project-copy h1{font-size:36px;line-height:40px}.project-cover{height:auto;min-height:550px}}
+@media(max-width:760px){.project-hero{padding-top:32px}.project-cover{flex-direction:column;border-radius:32px}.project-copy{padding:24px}.project-copy h1{font-size:32px;line-height:36px}.project-copy p{font-size:18px;line-height:23px;margin-top:12px}.project-copy .tags{margin-bottom:20px}.project-meta{gap:8px;margin-top:24px}.project-meta>div{padding:16px;border-radius:20px}.project-meta dd{font-size:16px;line-height:20px}.project-visual{width:100%;height:394px}.project-phone{bottom:auto;top:0}.case-layout{display:block;padding-top:32px}.case-bar{top:71px;z-index:5;flex-direction:row;align-items:center;gap:22px;width:calc(100% + 40px);margin-left:-20px;margin-bottom:32px;padding:14px 20px;overflow-x:auto;background:#fffffff5;backdrop-filter:blur(8px);border-block:1px solid var(--line);scrollbar-width:none;scroll-padding-inline:20px}.case-bar::-webkit-scrollbar{display:none}.case-bar-link{font-size:14px;line-height:20px;min-height:24px;white-space:nowrap;flex:none}.case-bar-link.active{font-size:16px}.case-section{scroll-margin-top:80px;margin-bottom:40px}.case-section h2{font-size:26px;line-height:30px}.case-section h3{font-size:18px;line-height:24px}.case-section p{font-size:18px;line-height:23px}.case-section figure img{border-radius:20px}.other-cases{margin-top:48px}}
+
+/* Reserve the active label width so the navigation does not shift during scrolling. */
+.case-bar-link{display:grid;white-space:nowrap}.case-bar-link::before{content:attr(data-label);font-size:20px;font-weight:500;visibility:hidden;grid-area:1/1}.case-bar-link>span{grid-area:1/1}
+@media(max-width:760px){.case-bar-link::before{font-size:16px}}
+
+.project-copy h1,.project-copy>div>p{color:var(--text-on-color)}
+
+/* Appeals case cover. */
+.appeals-page .project-cover{background:#a3b9ff}
+.appeals-page .project-copy h1,.appeals-page .project-copy>div>p{color:#fff}
+.appeals-page .project-visual{display:flex;align-items:flex-end}
+.appeals-cover-art{width:100%;height:auto}
+@media(max-width:760px){.appeals-page .project-visual{height:auto;overflow:hidden;align-items:flex-end;justify-content:center}.appeals-cover-art{width:100%;max-width:520px;flex:none}.appeals-cover-art{margin-top:0}}
+
+/* Product component case cover. */
+.product-page .project-cover{background:#9c73ff;height:auto;min-height:550px}
+.product-page .project-copy{gap:32px}
+.product-page .project-meta{margin-top:0}
+.product-page .project-copy h1,.product-page .project-copy>div>p{color:#fff}
+.product-page .project-visual{display:flex;align-items:flex-end}
+.product-cover-art{width:100%;height:auto}
+@media(max-width:760px){.product-page .project-visual{height:auto;overflow:hidden;align-items:flex-end;justify-content:center}.product-cover-art{width:100%;max-width:520px;flex:none}}
+
+/* Rainguard study case. */
+.rainguard-page .project-cover{background:#ff6753;height:auto;min-height:550px}
+.rainguard-page .project-copy{gap:32px}
+.rainguard-page .project-meta{margin-top:0}
+.rainguard-page .project-copy h1,.rainguard-page .project-copy>div>p{color:#fff}
+.rainguard-page .project-visual{display:flex;align-items:flex-end}
+.rainguard-cover-art{width:100%;height:auto}
+.rainguard-page .case-bar{max-height:calc(100dvh - 128px);overflow-y:auto}
+.rainguard-page .figmalink{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;overflow-wrap:anywhere;align-self:flex-start}
+.rainguard-page .figmalink:hover{color:var(--grey)}
+.rainguard-page .callout{display:flex;flex-direction:column;gap:12px;padding:20px;background:#f6f6f6;border-radius:24px}
+.rainguard-page .case-section ul{padding-left:24px;margin:0;color:var(--grey);font-size:20px;line-height:24px}
+.rainguard-page .case-section li+li{margin-top:6px}
+@media(max-width:760px){.rainguard-page .project-visual{height:auto;overflow:hidden;align-items:flex-end;justify-content:center}.rainguard-cover-art{width:100%;max-width:520px;flex:none}.rainguard-page .case-bar{max-height:none;overflow-y:hidden}.rainguard-page .case-section ul{font-size:18px;line-height:23px}.rainguard-page .callout{padding:16px;border-radius:20px}}
+
+.product-cover-picture{display:block;width:100%;flex:none}
+@media(max-width:760px){.product-cover-picture{max-width:none}.product-cover-picture .product-cover-art{max-width:none}}
+
+/* Use the entire cover width for the introduction on intermediate screens. */
+@media(min-width:761px) and (max-width:1100px){
+  .case-page .project-cover{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:auto;min-height:550px;row-gap:24px}
+  .case-page .project-copy{display:contents}
+  .case-page .project-copy>div{grid-column:1/-1;padding:24px 24px 0}
+  .case-page .project-meta{grid-column:1;margin:0 0 24px 24px;align-self:end}
+  .case-page .project-visual{grid-column:2;width:100%;height:394px;align-self:end}
+  .appeals-page .project-visual,.product-page .project-visual,.rainguard-page .project-visual{height:auto}
+}

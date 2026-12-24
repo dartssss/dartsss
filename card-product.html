@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Кейс единого компонента карточки продукта для главного экрана Уралсиб Банка.">
+  <title>Карточка продукта — Дарья Балюк</title>
+  <link rel="preload" href="fonts/Gilroy-Medium.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="case.css">
+  <script src="script.js" defer></script>
+  <script src="corners.js" defer></script>
+  <script src="case.js" defer></script>
+  <script src="documents/resume-download.js" defer></script>
+  <!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114785650', 'ym');
+
+    ym(114785650, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+</head>
+<body id="top" class="case-page product-page"><noscript><div><img src="https://mc.yandex.ru/watch/114785650" style="position:absolute; left:-9999px;" alt="" /></div></noscript><header class="header">
+    <div class="header-inner container">
+      <a class="logo back-link" href="index.html#cases"><span class="back-icon" aria-hidden="true"><img class="back-icon-default" src="icons/back-default.svg" width="24" height="24" alt=""><img class="back-icon-hover" src="icons/back-hover.svg" width="24" height="24" alt=""></span>Все кейсы</a>
+      <a class="button button-small header-resume" href="documents/CV_Балюк_Дарья.pdf" target="_blank" rel="noopener">Посмотреть резюме</a>
+      <button class="burger" type="button" aria-label="Открыть меню" aria-controls="navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="navigation" id="navigation" aria-label="Основная навигация">
+        <a href="index.html#contacts">Контакты</a><a href="index.html#cases">Кейсы</a><a href="index.html#shots">Шоты</a><a href="index.html#experience">Опыт</a>
+        <a class="button button-small" href="documents/CV_Балюк_Дарья.pdf" target="_blank" rel="noopener">Посмотреть резюме</a>
+      </nav>
+    </div>
+  </header><main><section class="project-hero container" aria-labelledby="project-title"><div class="project-cover"><div class="project-copy"><div><div class="tags"><span>Design System</span><span>Fintech</span></div><h1 id="project-title">Карточка продукта для главного экрана</h1><p>Карточка продукта на главном экране существовала в разных версиях на разных платформах, не было понимания, какие состояния продуктов она может отображать. В результате работы получился единый компонент, который покрывает все состояния всех продуктов и снимает расхождения между дизайном и кодом.</p></div><dl class="project-meta"><div><dt>Продукт</dt><dd>Мобильный банк Уралсиб</dd></div><div><dt>Роль</dt><dd>Product Designer</dd></div><div><dt>Платформа</dt><dd>iOS, Android, Web</dd></div><div><dt>Год</dt><dd>2025</dd></div></dl></div><div class="project-visual"><picture class="product-cover-picture"><source media="(max-width:760px)" srcset="images/cardproduct_case.png" width="1520" height="944"><img class="product-cover-art" src="images/cardproduct.png" width="1008" height="944" alt="Новый компонент карточки продукта в мобильном банке и веб-версии" fetchpriority="high"></picture></div></div></section><div class="case-layout container"><nav aria-label="Разделы кейса" class="case-bar" id="caseNav">
+      <a href="#problem" class="case-bar-link" data-target="problem" data-label="Проблемы"><span>Проблемы</span></a>
+      <a href="#process" class="case-bar-link" data-target="process" data-label="Процесс"><span>Процесс</span></a>
+      <a href="#solution" class="case-bar-link" data-target="solution" data-label="Решение"><span>Решение</span></a>
+      <a href="#result" class="case-bar-link" data-target="result" data-label="Результат"><span>Результат</span></a>
+    </nav><div class="case-content"><section id="problem" class="case-section">
+        <h2>Проблемы</h2>
+        <p>К моменту старта у карточки были:</p>
+        <p><strong>Устаревший визуал</strong> – карточка не обновлялась вместе с остальным интерфейсом
+и визуально выбивалась из актуального стиля приложения.</p>
+        <p><strong>Отстутствие структуры</strong> – не было чёткого списка, какие состояния может принимать
+карточка для разных типов продуктов: открытый продукт, оффер, просрочка и так далее.</p>
+        <p><strong>Жалобы от пользователей</strong> – мы завешивали офферы мимикрирующие под существующие продукты, клиенты не монимали, где реклама, а где их карта.</p>
+        <p><strong>Дизайн расходился с кодом</strong> – то, что было в макетах, и то, что было в проде, со временем начало отличаться друг от друга.</p>
+        <p><strong>Различия между платформами</strong> – iOS, Android и Web постепенно разошлись в деталях
+реализации одного и того же компонента.</p>
+        
+        <figure><img src="images/card_product/card_product.png" width="4397" height="2318" alt="Прежний визуал карточек на главном экране" loading="lazy"><figcaption>Прежний визуал карточек на главном экране</figcaption></figure>
+      </section>
+<section id="process" class="case-section">
+        <h2>Процесс</h2>
+
+        <div>
+        <h3>Погружение в задачу и сбор фактуры</h3>
+        <p>Самое сложное было разобраться в механике инструмента. Я торговала в приложениях
+конкурентов, чтобы понять специфику инструмента и выявить как можно больше корнер-
+кейсов на этапе проектирования.</p>
+        </div>
+
+         <div>
+        <h3>Определение структуры карточки</h3>
+        <p>Чтобы пользователь мог быстро оценить состояние продукта, я выделила ключевые характеристики: общий статус, информацию о платежах и просрочках, дату ближайшего события. Для каждой характеристики предусмотрела отдельное поле, чтобы гибко комбинировать параметры в зависимости от типа продукта и требований бизнеса.</p>
+        </div>
+
+         <div>
+        <h3>Сбор референсов и анализ конкурентов</h3>
+        <p>Дополнительно изучила решения других банковских приложений, чтобы выявить паттерны отображения и взаимодействия с продуктом на главном экране.</p>
+        </div>
+        
+        <figure><img src="images/card_product/ref.png" width="3440" height="2320" alt="Референсы банковских приложений" loading="lazy"><figcaption>Референсы банковских приложений</figcaption></figure>
+        
+         <div>
+        <h3>Поиск решения</h3>
+        <p>Поскольку требования к функциональности различались между продуктовыми командами, я разработала около 20 вариантов концептов. В них показала разные подходы к отображению информации, статусов и визуальному оформлению карточки.</p>
+        <p style="margin-top: 8px;">Каждый из вариантов показывает разные способы размещения информации, отображения статусов и дополнительных параметров продукта. Варианты отличались не только визуальной компоновкой, но и принципами взаимодействия с карточкой. Ниже некоторые из моих набросков</p>
+        </div>
+         <figure><img src="images/card_product/concept.png" width="3440" height="2142" alt="Варианты концепций карточки продукта" loading="lazy"><figcaption>Варианты концепций карточки продукта</figcaption></figure>
+
+      </section>
+<section id="solution" class="case-section">
+        <h2>Решение</h2>
+        <p>Анализ собранных данных и проработанных концепций показал, что оптимальным решением станет единый универсальный компонент, который можно адаптировать под разные продукты. Для него также предстояло разработать документацию с правилами использования компонента и рекомендациями по наполнению каждого элемента контентом с учётом специфики продукта.</p>
+        
+        <div>
+        <h3>Сборка компонента</h3>
+        <p>Собрала компонент карточки, который учитывает все состояния продуктов. Отдельно решена проблема с офферами: добавла крестик, который явно показывает, чтоперед пользователем предложение банка, а не уже открытый продукт. Ниже показан компонент для веба, отдельно проработала для iOS и android.</p>
+        </div>
+
+        <figure><img src="images/card_product/component.png" width="3440" height="3222" alt="Единый компонент карточки продукта" loading="lazy"><figcaption>Единый компонент карточки продукта</figcaption></figure>
+      
+        <div>
+        <h3>Создание документации</h3>
+        <p>Расписала все необходимое для разработки компонента, проработала анимацию, скрытия, раскрытия продуктов, свайпа карточки, ховер эффектов. Показала все состояния существующих продуктов на новом компоненте и указала правила использования для развития новых продуктов.</p>
+        </div>
+      </section>
+<section id="result" class="case-section">
+        <h2>Результат</h2>
+        
+        <div>
+        <h3>Новый визуал</h3>
+        <p>Карточка теперь соответсветствует визуалу обновленных разделов, не выбивается из новой стилистики.</p>
+        </div>
+
+        <div>
+        <h3>Появилась структура</h3>
+        <p>Теперь есть документация, в которой собраны все продукты и их возможные состояния и структурированы. Теперь есть правила как должен использоваться компонент для каждого случая и позволяет развивать новые продукты.</p>
+        </div>
+
+        <div>
+        <h3>Реклама отличается от продукта клиента</h3>
+        <p>Добавлен крестик, который визуально разделяет оффер от существующих продуктов клиента. При необходимости клиент теперь может закрыть рекламу и она больше не будет отвлекать.</p>
+        </div>
+
+        <div>
+        <h3>Реализация полностью повторяет дизайн</h3>
+        <p>Я сопровождала весь дальнейший процесс по разработке и внедрению, консультировала аналитиков и разработчиков, проводила ревью для продуктов каждой команды. Благодаря этому теперь макеты в фигме идентичны с разработкой.</p>
+        </div>
+
+        <div>
+        <h3>Нет различий между платформами</h3>
+        <p>Разработка велась на всех платформах одновременно, удалось добиться полного соответствия реализации на платформах web, android и iOS. Теперь клиенты при смене платформы не почувствуют различий.</p>
+        </div>
+        
+        <figure><img src="images/card_product/card_product_04.png" width="4397" height="2318" alt="Новый компонент в интерфейсе" loading="lazy"><figcaption>Новый компонент в интерфейсе</figcaption></figure>
+      
+      </section></div></div><section class="other-cases container section" aria-labelledby="other-title"><h2 id="other-title">Другие кейсы</h2><div class="case-grid"><a class="case" href="margin-traiding.html" data-metrika-goal="card_margin">
+          <div class="case-image"><img src="images/margintraiding.png" alt="Интерфейс маржинальной торговли в мобильном банке" width="1008" height="944"><div class="tags"><span>New feature</span><span>Fintech</span></div><span class="case-arrow" aria-hidden="true"><img src="icons/arrow right.svg" alt="" width="24" height="24"></span></div>
+          <h3>Маржинальная торговля</h3><p>Новый инструмент для продвинутых инвесторов. Затронул все флоу инвестиций</p>
+        </a><a class="case" href="my-appeals.html" data-metrika-goal="card_appeal">
+          <div class="case-image"><img src="images/appeals.png" alt="Экраны сервиса «Мои обращения»" width="1008" height="944"><div class="tags"><span>New feature</span><span>Fintech</span></div><span class="case-arrow" aria-hidden="true"><img src="icons/arrow right.svg" alt="" width="24" height="24"></span></div>
+          <h3>Мои обращения</h3><p>Сервис для отслеживания обращений в банк. Улучшение опыта по претензионной работе</p>
+        </a><a class="case" href="rainguard.html" data-metrika-goal="card_rain">
+          <div class="case-image"><img src="images/rainguard.png" alt="Rainguard — приложение для аренды зонтов" width="1008" height="944" loading="lazy"><div class="tags"><span>Research</span><span>Study project</span></div><span class="case-arrow" aria-hidden="true"><img src="icons/arrow right.svg" alt="" width="24" height="24"></span></div>
+          <h3>Rainguard</h3><p>Учебный проект с полным циклом исследования</p>
+        </a></div></section></main><footer class="footer container"><span>Дарья Балюк</span><span>Product Designer</span></footer><script>
+  document.addEventListener('click', function(event) {
+    const element = event.target.closest('[data-metrika-goal]');
+
+    if (!element) return;
+
+    const goal = element.dataset.metrikaGoal;
+
+    if (typeof ym === 'function') {
+      ym(114785650, 'reachGoal', goal);
+    }
+  });
+</script></body></html>

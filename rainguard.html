@@ -1,15 +1,18 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Карточки продукта – портфолио</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="main.css">
-</head>
-<body>
-<span style="display: none;">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rainguard — учебный кейс приложения для аренды зонтиков. Исследование, гипотезы, интервью, сценарии и тестирование.">
+  <title>Rainguard — Дарья Балюк</title>
+  <link rel="preload" href="fonts/Gilroy-Medium.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="case.css">
+  <script src="script.js" defer></script>
+  <script src="corners.js" defer></script>
+  <script src="case.js" defer></script>
+  <script src="documents/resume-download.js" defer></script>
+  <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
         m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
@@ -20,131 +23,63 @@
 
     ym(114785650, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
 </script>
-<noscript><div><img src="https://mc.yandex.ru/watch/114785650" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-</span>
-  <header>
-  <div class="topbar-inner">
-    <a class="back-link" href="index.html"><span class="arrow">←</span> Все кейсы</span></a>
-      <div class="my">
-       <div class="topbar">
-          <a href="index.html#experience">Опыт</a>
-          <a href="index.html#contact">Контакты</a>
-          <a class="btn-resume" href="documents/CV_Балюк_Дарья.pdf" download>Скачать резюме</a>
-       </div>
-       <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
-         <span></span><span></span><span></span>
-       </button>
-     </div>
-
-  </div>
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="index.html#othercases">Кейсы</a>
-    <a href="index.html#experience">Опыт</a>
-    <a href="index.html#contact">Контакты</a>
-  </div>
-</header>
-
-<script>
-  const burgerBtn = document.getElementById('burgerBtn');
-  const mobileMenu = document.getElementById('mobileMenu');
-  burgerBtn.addEventListener('click', () => {
-    const isOpen = mobileMenu.classList.toggle('open');
-    burgerBtn.classList.toggle('active', isOpen);
-    burgerBtn.setAttribute('aria-expanded', isOpen);
-  });
-  mobileMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      mobileMenu.classList.remove('open');
-      burgerBtn.classList.remove('active');
-      burgerBtn.setAttribute('aria-expanded', 'false');
-    });
-  });
-</script>
-
-
-
-
-
-<main>
-  <div class="wrap case-hero">
-    <div class="case-hero-eyebrow">Кейс · Research · Study project</div>
-    <h1>Rainguard – приложение для аренды зонтиков</h1>
-    <p class="case-hero-desc">Учебная задача, в рамках которой я разработала дизайн приложения от идеи до готового пользовательского сценария</p>
-
-    <div class="case-meta-row">
-      <div class="meta-item">
-        <span class="meta-label">Продукт</span>
-        <span class="meta-value">Яндекс Практикум</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-label">Роль</span>
-        <span class="meta-value">Product Designer</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-label">Платформа</span>
-        <span class="meta-value">Mobile</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-label">Год</span>
-        <span class="meta-value">2026</span>
-      </div>
+</head>
+<body id="top" class="case-page rainguard-page"><noscript><div><img src="https://mc.yandex.ru/watch/114785650" style="position:absolute; left:-9999px;" alt="" /></div></noscript><header class="header">
+    <div class="header-inner container">
+      <a class="logo back-link" href="index.html#cases"><span class="back-icon" aria-hidden="true"><img class="back-icon-default" src="icons/back-default.svg" width="24" height="24" alt=""><img class="back-icon-hover" src="icons/back-hover.svg" width="24" height="24" alt=""></span>Все кейсы</a>
+      <a class="button button-small header-resume" href="documents/CV_Балюк_Дарья.pdf" target="_blank" rel="noopener">Посмотреть резюме</a>
+      <button class="burger" type="button" aria-label="Открыть меню" aria-controls="navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="navigation" id="navigation" aria-label="Основная навигация">
+        <a href="index.html#contacts">Контакты</a><a href="index.html#cases">Кейсы</a><a href="index.html#shots">Шоты</a><a href="index.html#experience">Опыт</a>
+        <a class="button button-small" href="documents/CV_Балюк_Дарья.pdf" target="_blank" rel="noopener">Посмотреть резюме</a>
+      </nav>
     </div>
-  </div>
-
-  <div class="case-layout">
-    <div class="case-bar" id="caseNav">
-      <a href="#goal" class="case-bar-link" data-target="goal">Цель</a>
-      <a href="#metrics" class="case-bar-link" data-target="metrics">Параметры успеха</a>
-      <a href="#analysis" class="case-bar-link" data-target="analysis">Анализ конкурентов</a>
-      <a href="#hypotises" class="case-bar-link" data-target="hypotises">Гипотезы</a>
-      <a href="#interview" class="case-bar-link" data-target="interview">Интервью</a>
-      <a href="#jtbd" class="case-bar-link" data-target="jtbd">JTBD</a>
-      <a href="#ref" class="case-bar-link" data-target="ref">Референсы</a>
-      <a href="#uikit" class="case-bar-link" data-target="uikit">UI-kit</a>
-      <a href="#flow" class="case-bar-link" data-target="flow">Сценарии</a>
-      <a href="#test" class="case-bar-link" data-target="test">Тестирование</a>
-    </div>
-
-    <div class="case-content">
-
-      <section id="goal" class="case-section">
+  </header><main><section class="project-hero container" aria-labelledby="project-title"><div class="project-cover"><div class="project-copy"><div><div class="tags"><span>Research</span><span>Study project</span></div><h1 id="project-title">Rainguard – приложение для аренды зонтиков</h1><p>Учебная задача, в рамках которой я разработала дизайн приложения от идеи до готового пользовательского сценария</p></div><dl class="project-meta"><div><dt>Продукт</dt><dd>Яндекс Практикум</dd></div><div><dt>Роль</dt><dd>Product Designer</dd></div><div><dt>Платформа</dt><dd>Mobile</dd></div><div><dt>Год</dt><dd>2026</dd></div></dl></div><div class="project-visual"><img class="rainguard-cover-art" src="images/rainguard_case.png" width="1008" height="944" alt="Rainguard — карта точек аренды и сценарий возврата зонтика" fetchpriority="high"></div></div></section><div class="case-layout container"><nav aria-label="Разделы кейса" class="case-bar" id="caseNav">
+      <a href="#goal" class="case-bar-link" data-target="goal" data-label="Цель"><span>Цель</span></a>
+      <a href="#metrics" class="case-bar-link" data-target="metrics" data-label="Параметры успеха"><span>Параметры успеха</span></a>
+      <a href="#analysis" class="case-bar-link" data-target="analysis" data-label="Анализ конкурентов"><span>Анализ конкурентов</span></a>
+      <a href="#hypotises" class="case-bar-link" data-target="hypotises" data-label="Гипотезы"><span>Гипотезы</span></a>
+      <a href="#interview" class="case-bar-link" data-target="interview" data-label="Интервью"><span>Интервью</span></a>
+      <a href="#jtbd" class="case-bar-link" data-target="jtbd" data-label="JTBD"><span>JTBD</span></a>
+      <a href="#ref" class="case-bar-link" data-target="ref" data-label="Референсы"><span>Референсы</span></a>
+      <a href="#uikit" class="case-bar-link" data-target="uikit" data-label="UI-kit"><span>UI-kit</span></a>
+      <a href="#flow" class="case-bar-link" data-target="flow" data-label="Сценарии"><span>Сценарии</span></a>
+      <a href="#test" class="case-bar-link" data-target="test" data-label="Тестирование"><span>Тестирование</span></a>
+    </nav><div class="case-content"><section id="goal" class="case-section">
         <h2>Цель</h2>
         <p>Создать MVP приложения по аренде зонтиков в Санкт-Петербурге RainGuard. Удобная и стильная защита от непогоды</p>
       </section>
-
-      <section id="metrics" class="case-section">
+<section id="metrics" class="case-section">
         <h2>Параметры успеха</h2>
-        <p><strong>Активные пользователи (AU) и ежемесячные активные пользователи (MAU)</strong>  — количество пользователей, которые регулярно взаимодействуют с приложением.</p>
-        <p><strong>Удержание (retention)</strong> — количество пользователей, которые возвращаются в продукт за определённый промежуток времени.</p>
+        <p><strong>Активные пользователи (AU) и ежемесячные активные пользователи (MAU)</strong> — количество пользователей, которые регулярно взаимодействуют с приложением.</p>
+        <p><strong>Удержание (retention)</strong> — количество пользователей, которые возвращаются в продукт за определённый промежуток времени.</p>
         <p><strong>NPS (net promoter score) или CSI (customer satisfaction index) </strong> — уровень удовлетворённости в процентах.</p>
         <p><strong>ROI (return on investment)</strong> – показатель чистой прибыли приложения.</p>
         <p><strong>ARPPU (average revenue per paying user)</strong> – средняя выручка с одного платящего пользователя.</p>
         <p><strong>CR (conversion rate)</strong> — количество пользователей из общего числа, которые совершили нужное действие. Конверсия в аренду </p>
       </section>
-
-      <section id="analysis" class="case-section">
+<section id="analysis" class="case-section">
         <h2>Анализ конкурентов</h2>
-        <p>Необходимо собрать отзывы, для приложения, которое наиболее похожим образом закрывает потребность клиента и cуществует в виде приложения. <strong>Каршеринг</strong> самое похоже по механике, поэтому за основу беру его. Остальные конкуренты помогут выявить гипотезы, которые могут стать точками роста для приложения</p>
-        <p>Каршеринг сложен тем, что им могут пользоваться только люди с правами. Наше приожение для всех, поэтому для анализа возьму также другие приложения, в которых можно <strong>брать что-то на прокат: велосипеды, самокаты, павербанки, одежда, техника для ремонта, электроника и просто вещи</strong></p>
+        <p>Необходимо собрать отзывы, для приложения, которое наиболее похожим образом закрывает потребность клиента и cуществует в виде приложения. <strong>Каршеринг</strong> самое похоже по механике, поэтому за основу беру его. Остальные конкуренты помогут выявить гипотезы, которые могут стать точками роста для приложения</p>
+        <p>Каршеринг сложен тем, что им могут пользоваться только люди с правами. Наше приожение для всех, поэтому для анализа возьму также другие приложения, в которых можно <strong>брать что-то на прокат: велосипеды, самокаты, павербанки, одежда, техника для ремонта, электроника и просто вещи</strong></p>
         
-        <img src="images/rainguard/rainguard_reviews.png" alt="Отзывы на конкурентов" class="cases-images" style=" border-radius:6px;" >
+        <figure><img src="images/rainguard/rainguard_reviews.png" width="1255" height="1752" alt="Отзывы о сервисах аренды и конкурентах" loading="lazy"><figcaption>Отзывы о сервисах аренды и конкурентах</figcaption></figure>
       </section>
-
-      <section id="hypotises" class="case-section">
+<section id="hypotises" class="case-section">
         <h2>Гипотезы</h2> 
         <div>
         <h3>Упрощенная регистрация</h3>
-        <p>Мы предполагаем, что <strong>упрощенная регистрация и добавление способа оплаты</strong> увеличит конверсию из первого запуска приложения в аренду для новых пользователей, потому что уменьшение количества обязательных действий снизит порог входа и позволит быстрее перейти к использованию сервиса</p>
+        <p>Мы предполагаем, что <strong>упрощенная регистрация и добавление способа оплаты</strong> увеличит конверсию из первого запуска приложения в аренду для новых пользователей, потому что уменьшение количества обязательных действий снизит порог входа и позволит быстрее перейти к использованию сервиса</p>
         </div>
 
         <div>
         <h3>Близжайшая точка аренды</h3>
-        <p>Мы предполагаем, что <strong>отображение ближайшей доступной точки аренды сразу после открытия приложения</strong> сократит время до начала аренды для пользователей, попавших под дождь, потому что избавит их от необходимости самостоятельно искать подходящую точку.</p>
+        <p>Мы предполагаем, что <strong>отображение ближайшей доступной точки аренды сразу после открытия приложения</strong> сократит время до начала аренды для пользователей, попавших под дождь, потому что избавит их от необходимости самостоятельно искать подходящую точку.</p>
         </div>
         
         <div>
         <h3>Состояние инвентаря</h3>
-        <p>Мы предполагаем, что <strong>отображение информации о состоянии зонта или дождевика перед арендой</strong> увеличит доверие к сервису и сократит количество обращений в поддержку для новых пользователей, потому что они будут понимать, что получают исправный и чистый предмет.</p>
+        <p>Мы предполагаем, что <strong>отображение информации о состоянии зонта или дождевика перед арендой</strong> увеличит доверие к сервису и сократит количество обращений в поддержку для новых пользователей, потому что они будут понимать, что получают исправный и чистый предмет.</p>
         </div>
 
        
@@ -161,83 +96,74 @@
         
         <div>
         <h3>Поддержка</h3>
-        <p> Мы предполагаем, что <strong>размещение кнопки быстрого обращения в поддержку в процессе аренды и возврата</strong> сократит количество незавершенных аренд для пользователей, столкнувшихся с проблемой, потому что они смогут оперативно получить помощь и завершить сценарий.</p>
+        <p> Мы предполагаем, что <strong>размещение кнопки быстрого обращения в поддержку в процессе аренды и возврата</strong> сократит количество незавершенных аренд для пользователей, столкнувшихся с проблемой, потому что они смогут оперативно получить помощь и завершить сценарий.</p>
         </div>
         
       
       </section>
-
-      <section id="interview" class="case-section">
+<section id="interview" class="case-section">
         <h2>Интервью</h2>
-        <p>Я провела интервью с 5 респондентами, возраст 21-41 год. Переодически используют приложения для шеринга.</p>
-        <a class="figmalink" href="https://www.figma.com/design/51gedCebHwPf09ndpkNsAm/%D0%A1%D0%B1%D0%BE%D1%80%D0%BD%D1%8B%D0%B9-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82--Copy-?node-id=4383-572&t=R7wZ2tMc23o1IzGD-11" data-metrika-goal="interview" target="_blank">Расшифровка интервью и инсайты</a>
+        <p>Я провела интервью с 5 респондентами, возраст 21-41 год. Переодически используют приложения для шеринга.</p>
+        <a class="figmalink" href="https://www.figma.com/design/51gedCebHwPf09ndpkNsAm/%D0%A1%D0%B1%D0%BE%D1%80%D0%BD%D1%8B%D0%B9-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82--Copy-?node-id=4383-572&t=R7wZ2tMc23o1IzGD-11" data-metrika-goal="interview" target="_blank" rel="noopener">Расшифровка интервью и инсайты</a>
         <div class="callout">
           <strong>Выводы:</strong>
-          <p>1) Первый запуск приложения должен занимать не больше нескольких минут до начала аренды.</p>
-          <p>2) Приложение должно помогать принять решение за несколько секунд, а не заставлять изучать карту.</p>
-          <p>3) Задача приложения — не только показать точку на карте, но и довести пользователя до неё.</p>
-          <p>4) Наличие инвентаря — одна из ключевых причин начать аренду.</p>
-          <p>5) Пользователь должен понимать, сколько заплатит, ещё до нажатия кнопки «Взять зонт».</p>
-          <p>6) Доверие к сервису формируется ещё до начала использования зонта.</p>
-          <p>7) Интерфейс должен помогать исправить ситуацию без обращения в поддержку.</p>
+          <p>1) Первый запуск приложения должен занимать не больше нескольких минут до начала аренды.</p>
+          <p>2) Приложение должно помогать принять решение за несколько секунд, а не заставлять изучать карту.</p>
+          <p>3) Задача приложения — не только показать точку на карте, но и довести пользователя до неё.</p>
+          <p>4) Наличие инвентаря — одна из ключевых причин начать аренду.</p>
+          <p>5) Пользователь должен понимать, сколько заплатит, ещё до нажатия кнопки «Взять зонт».</p>
+          <p>6) Доверие к сервису формируется ещё до начала использования зонта.</p>
+          <p>7) Интерфейс должен помогать исправить ситуацию без обращения в поддержку.</p>
           
         </div>
         
       </section>
-
-      <section id="jtbd" class="case-section">
+<section id="jtbd" class="case-section">
         <h2>JTBD</h2>
-        <p><strong>Когда</strong> я неожиданно попал под дождь, <strong>я хочу</strong> сразу увидеть ближайшую точку, где есть свободный зонт, <strong>чтобы</strong> быстро взять его и не тратить время на поиски.</p>
-        <p><strong>Когда</strong> я выбираю зонт, <strong>я хочу</strong> заранее видеть стоимость, состояние зонта и условия аренды, <strong>чтобы</strong> быть уверенным, что не столкнусь с неожиданными расходами или неисправным предметом.</p>
-        <p><strong>Когда</strong> я впервые пользуюсь сервисом, <strong>я хочу</strong> пройти регистрацию максимально быстро, <strong>чтобы</strong> сразу приступить к аренде без лишних действий.</p>
+        <p><strong>Когда</strong> я неожиданно попал под дождь, <strong>я хочу</strong> сразу увидеть ближайшую точку, где есть свободный зонт, <strong>чтобы</strong> быстро взять его и не тратить время на поиски.</p>
+        <p><strong>Когда</strong> я выбираю зонт, <strong>я хочу</strong> заранее видеть стоимость, состояние зонта и условия аренды, <strong>чтобы</strong> быть уверенным, что не столкнусь с неожиданными расходами или неисправным предметом.</p>
+        <p><strong>Когда</strong> я впервые пользуюсь сервисом, <strong>я хочу</strong> пройти регистрацию максимально быстро, <strong>чтобы</strong> сразу приступить к аренде без лишних действий.</p>
         <p><strong>Когда</strong> я возвращаю зонт, <strong>я хочу</strong> получить понятные инструкции и подтверждение успешного возврата, <strong>чтобы</strong> быть уверенным, что аренда завершилась и деньги больше не списываются.</p>
-        <p><strong>Когда</strong> во время аренды возникает проблема,<strong>я хочу</strong> получить понятные подсказки или быстро решить ее самостоятельно, <strong>чтобы</strong> не тратить время на ожидание поддержки и продолжить пользоваться сервисом.</p>
+        <p><strong>Когда</strong> во время аренды возникает проблема,<strong>я хочу</strong> получить понятные подсказки или быстро решить ее самостоятельно, <strong>чтобы</strong> не тратить время на ожидание поддержки и продолжить пользоваться сервисом.</p>
         
       </section>
-
-      <section id="ref" class="case-section">
+<section id="ref" class="case-section">
         <h2>Референсы</h2>
         <p>Чтобы начать прорабатывать концепцию, собрала мудборд:</p>
-        <img src="images/rainguard/rainguard_moodboard.png" alt="Мудборд" class="cases-images" style=" margin-bottom: 12px; border: 1px solid #cecdcd;" >
-        <p>А также визуальные и процессуальные референсы:</p>
-        <img src="images/rainguard/rainguard_ref.png" alt="Референсы" class="cases-images" >
+        <figure><img src="images/rainguard/rainguard_moodboard.png" width="2123" height="3126" alt="Мудборд и визуальное направление Rainguard" loading="lazy"><figcaption>Мудборд и визуальное направление Rainguard</figcaption></figure>
+        <p>А также визуальные и процессуальные референсы:</p>
+        <figure><img src="images/rainguard/rainguard_ref.png" width="3285" height="2872" alt="Визуальные и процессуальные референсы" loading="lazy"><figcaption>Визуальные и процессуальные референсы</figcaption></figure>
         
       </section>
-
-      <section id="uikit" class="case-section">
+<section id="uikit" class="case-section">
         <h2>UI-kit</h2>
-        <a class="figmalink" href="https://www.figma.com/design/51gedCebHwPf09ndpkNsAm/%D0%A1%D0%B1%D0%BE%D1%80%D0%BD%D1%8B%D0%B9-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82--Copy-?node-id=6215-2043&t=R7wZ2tMc23o1IzGD-11" data-metrika-goal="full_kit" target="_blank">Посмотреть полный ui-kit</a>
-        <img src="images/rainguard/rainguard_ui-kit.png" alt="ui-kit" class="cases-images" style=" border: 1px solid #cecdcd; " >
+        <a class="figmalink" href="https://www.figma.com/design/51gedCebHwPf09ndpkNsAm/%D0%A1%D0%B1%D0%BE%D1%80%D0%BD%D1%8B%D0%B9-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82--Copy-?node-id=6215-2043&t=R7wZ2tMc23o1IzGD-11" data-metrika-goal="full_kit" target="_blank" rel="noopener">Посмотреть полный ui-kit</a>
+        <figure><img src="images/rainguard/rainguard_ui-kit.png" width="4288" height="2328" alt="UI-kit приложения Rainguard" loading="lazy"><figcaption>UI-kit приложения Rainguard</figcaption></figure>
       </section>
-
-
-
-
-      <section id="flow" class="case-section">
+<section id="flow" class="case-section">
         <h2>Сценарии</h2>
-        <p>Используя инсайты из исследований и собранный на основе референсов ui-kit, я собрала основные и вспомогательные сценарии, а именно:</p>
-        <ul style="font-size:16px;color:#3d3d3d;margin-bottom:0px; margin-top: 0px; padding-left: 20px;">
+        <p>Используя инсайты из исследований и собранный на основе референсов ui-kit, я собрала основные и вспомогательные сценарии, а именно:</p>
+        <ul>
             <li>Начало аренды</li>
             <li>Завершение аренды</li>
-            <li>Возврат во время проверки</li>
-            <li>Вход в приложение по номеру телефона</li>
+            <li>Возврат во время проверки</li>
+            <li>Вход в приложение по номеру телефона</li>
             <li>Добавление почты</li>
             <li>Способы оплаты</li>
             <li>История аренд</li>
           </ul>
-        <a class="figmalink" href="https://www.figma.com/design/51gedCebHwPf09ndpkNsAm/%D0%A1%D0%B1%D0%BE%D1%80%D0%BD%D1%8B%D0%B9-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82--Copy-?node-id=6392-74783&t=R7wZ2tMc23o1IzGD-11" data-metrika-goal="full_flow" target="_blank">Посмотреть полный флоу</a>
-        <img src="images/rainguard/rainguard_main_flow.png" alt="Основные сценарии" class="cases-images" style="margin-top: 0px; border: 1px solid #cecdcd; " >
+        <a class="figmalink" href="https://www.figma.com/design/51gedCebHwPf09ndpkNsAm/%D0%A1%D0%B1%D0%BE%D1%80%D0%BD%D1%8B%D0%B9-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82--Copy-?node-id=6392-74783&t=R7wZ2tMc23o1IzGD-11" data-metrika-goal="full_flow" target="_blank" rel="noopener">Посмотреть полный флоу</a>
+        <figure><img src="images/rainguard/rainguard_main_flow.png" width="2048" height="1892" alt="Основные и вспомогательные сценарии приложения" loading="lazy"><figcaption>Основные и вспомогательные сценарии приложения</figcaption></figure>
       </section>
-
-      <section id="test" class="case-section">
+<section id="test" class="case-section">
         <h2>Тестирование</h2>
         <div>
-        <p>В исследовании приняли участие 6 респондентов, возраст от 23 до 31 года, все работают в сфере it. Тестирование проводилось через платформу Maze, которая дает возможность проанализировать тепловую карту</p>
-        <p style="margin-top: 8px;"><strong>Задание:</strong> Представьте, что вы вышли из метро, начался сильный дождь, а зонта у вас нет. До возвращения домой ещё 5 часов, вам нужно сделать много дел в центре города. Воспользуйтесь приложением так, как сделали бы это в реальной жизни, чтобы арендовать зонт.</p>
+        <p>В исследовании приняли участие 6 респондентов, возраст от 23 до 31 года, все работают в сфере it. Тестирование проводилось через платформу Maze, которая дает возможность проанализировать тепловую карту</p>
+        <p style="margin-top: 8px;"><strong>Задание:</strong> Представьте, что вы вышли из метро, начался сильный дождь, а зонта у вас нет. До возвращения домой ещё 5 часов, вам нужно сделать много дел в центре города. Воспользуйтесь приложением так, как сделали бы это в реальной жизни, чтобы арендовать зонт.</p>
         </div>
         <div class="callout">
           <p><strong> Процент прохождения сценария:</strong>100% — все участники успешно добрались до экрана активной аренды.</p>
-          <p><strong> Мисклики: 37%</strong>По большей степени из-за ограничений прототипа. Также некоторые экраны были настроены на анимацию через задержку, респондентам хотелось скорее перейти на следующий этап</p>
+          <p><strong> Мисклики: 37%</strong>По большей степени из-за ограничений прототипа. Также некоторые экраны были настроены на анимацию через задержку, респондентам хотелось скорее перейти на следующий этап</p>
           <p><strong>Выполнение задания: 0%</strong>никто из респондентов не выбрал тариф на 5ч., хотя это было основным заданием.</p>
           <p><strong>Среднее время нахождения на экране после смены способа оплаты: 1,17c</strong>Все респонденты, которые решили изменить способ оплаты успешно вернулись в основной сценарий</p>
         </div>
@@ -245,135 +171,16 @@
         <h3>Инсайты</h3>
         <p>На карточках выбора тарифа нет информации о выгоде, если брать не поминутный тариф. Стоит доработать карточки с тарифами, возможно добавить бейдж, который будет показывать выгоду тарифов</p>
         </div>
-      </section>
-
-    </div>
-  </div>
-</main>
-
-<!--<div class="case-footer-nav">
-  
-  <a class="all-cases" href="portfolio.html#cases">← Все кейсы</a>
-  <a href="#">Маржинальная торговля в инвестициях →</a>
-</div>-->
-
-<section id="othercases" class="othercases">
-    <div class="wrap">
-      <div class="section-label">Другие кейсы</div>
-
-      <div class="othercases-grid">
-
-        
-        <a class="othercase-card" href="margin-traiding.html" data-metrika-goal="rain_margin">
-          <img src="images/margin_traiding_thumbnail.png" alt="Uralsib margin traiding" class="project-card-image  margin-traiding">
-          <div class="othercase-scrim"></div>
-          <div class="othercase-tags">
-            <span class="tag-pill">New feature</span>
-            <span class="tag-pill">Fintech</span>
-          </div>
-          <div class="othercase-content">
-            <div class="othercase-text">
-             <h3>Маржиналка</h3>
-              <p>Интеграция во все флоу и мониторинг портфеля</p>
-            </div>
-            <span class="othercase-cta">
-              <span class="othercase-cta-icon">→</span>
-            </span>
-          </div>
-        </a>
-        
-        <a class="othercase-card" href="my-appeals.html" data-metrika-goal="rain_appeal">
-          <img src="images/my_appeals_thumbnail.png" alt="Uralsib my appeals" class="project-card-image  margin-traiding">
-          <div class="othercase-scrim"></div>
-          <div class="othercase-tags">
-            <span class="tag-pill">New feature</span>
-            <span class="tag-pill">Fintech</span>
-          </div>
-          <div class="othercase-content">
-            <div class="othercase-text">
-              <h3>Мои обращения</h3>
-              <p>Сервис для отслеживания обращений в банк</p>
-            </div>
-            <span class="othercase-cta">
-              <span class="othercase-cta-icon">→</span>
-            </span>
-          </div>
-        </a>
-
-         
-
-       <a class="othercase-card" href="case-card-component.html" data-metrika-goal="rain_card">
-          <img src="images/card-product-thumbnail.png" alt="Uralsib main screen card" class="project-card-image ">
-          <div class="othercase-scrim"></div>
-          <div class="othercase-tags">
-            <span class="tag-pill">Design System</span>
-            <span class="tag-pill">Fintech</span>
-          </div>
-          <div class="othercase-content">
-            <div class="othercase-text">
-              <h3>Карточка продукта</h3>
-              <p>Единый компонент для всех платформ и продуктов</p>
-            </div>
-            <span class="othercase-cta">
-              <span class="othercase-cta-icon">→</span>
-            </span>
-          </div>
-        </a>
-
-       
-
-       <!--  <a class="othercase-card" href="rainguard.html">
-          <img src="images/margin_traiding_thumbnail.png" alt="Uralsib margin traiding" class="project-card-image  margin-traiding">
-          <img src="images/rainguard_thumbnail.png"  alt="Rain Guard project" class="project-card-image">
-          <div class="othercase-scrim"></div>
-          <div class="othercase-tags">
-            <span class="tag-pill">Research</span>
-            <span class="tag-pill">Study project</span>
-          </div>
-          <div class="othercase-content">
-            <div class="othercase-text">
-              <h3>Сервис аренды зонтиков</h3>
-              <p>Учебный проект с полным циклом исследования — от гипотез до финального решения</p>
-            </div>
-            <span class="othercase-cta">
-              <span class="othercase-cta-icon">→</span>
-            </span>
-          </div>
-        </a>-->
-
-      </div>
-    </div>
-</section>
-
-  
-
-<script>
-  const links = document.querySelectorAll('.case-bar-link');
-  const sections = document.querySelectorAll('.case-section');
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      const link = document.querySelector(`.case-bar-link[data-target="${entry.target.id}"]`);
-      if (entry.isIntersecting && link) {
-  links.forEach(l => l.classList.remove('active'));
-  link.classList.add('active');
-
-  // Автоматически прокручиваем меню к активному пункту
-  link.scrollIntoView({
-    behavior: 'smooth',
-    inline: 'center',
-    block: 'nearest'
-  });
-}
-    });
-  }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
-
-  sections.forEach(section => observer.observe(section));
-
-  // fallback: highlight first section on load
-  if (links.length) links[0].classList.add('active');
-</script>
-<script>
+      </section></div></div><section class="other-cases container section" aria-labelledby="other-title"><h2 id="other-title">Другие кейсы</h2><div class="case-grid"><a class="case" href="margin-traiding.html" data-metrika-goal="rain_margin">
+          <div class="case-image"><img src="images/margintraiding.png" alt="Интерфейс маржинальной торговли в мобильном банке" width="1008" height="944"><div class="tags"><span>New feature</span><span>Fintech</span></div><span class="case-arrow" aria-hidden="true"><img src="icons/arrow right.svg" alt="" width="24" height="24"></span></div>
+          <h3>Маржинальная торговля</h3><p>Новый инструмент для продвинутых инвесторов. Затронул все флоу инвестиций</p>
+        </a><a class="case" href="my-appeals.html" data-metrika-goal="rain_appeal">
+          <div class="case-image"><img src="images/appeals.png" alt="Экраны сервиса «Мои обращения»" width="1008" height="944"><div class="tags"><span>New feature</span><span>Fintech</span></div><span class="case-arrow" aria-hidden="true"><img src="icons/arrow right.svg" alt="" width="24" height="24"></span></div>
+          <h3>Мои обращения</h3><p>Сервис для отслеживания обращений в банк. Улучшение опыта по претензионной работе</p>
+        </a><a class="case" href="card-product.html" data-metrika-goal="rain_card">
+          <div class="case-image"><img src="images/cardproduct.png" alt="Карточки продуктов на мобильной и веб-платформах" width="1008" height="944" loading="lazy"><div class="tags"><span>Design system</span><span>Fintech</span></div><span class="case-arrow" aria-hidden="true"><img src="icons/arrow right.svg" alt="" width="24" height="24"></span></div>
+          <h3>Новый визуал карточки продукта</h3><p>Единый компонент для всех платформ и продуктов</p>
+        </a></div></section></main><footer class="footer container"><span>Дарья Балюк</span><span>Product Designer</span></footer><script>
   document.addEventListener('click', function(event) {
     const element = event.target.closest('[data-metrika-goal]');
 
@@ -385,7 +192,4 @@
       ym(114785650, 'reachGoal', goal);
     }
   });
-</script>
-
-</body>
-</html>
+</script></body></html>
