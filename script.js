@@ -12,3 +12,11 @@ document.addEventListener('keydown', event => {
 });
 document.addEventListener('click', event => { if (!event.target.closest('.header')) setMenu(false); });
 window.matchMedia('(min-width: 761px)').addEventListener('change', event => { if (event.matches) setMenu(false); });
+// Reveal alternate previews only after the image is available.
+document.querySelectorAll('.case-image-hover').forEach(image => {
+  const markReady = () => {
+    if (image.naturalWidth) image.classList.add('is-ready');
+  };
+  if (image.complete) markReady();
+  else image.addEventListener('load', markReady, { once: true });
+});
