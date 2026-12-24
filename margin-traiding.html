@@ -60,6 +60,7 @@
         </div>
         <figure class="margin-demo" aria-label="Демонстрация подключения маржинальной торговли">
           <div class="margin-demo-stage" role="img" aria-label="Подключение: выбор пункта, просмотр условий, прокрутка, подключение и экран ожидания">
+            <div class="margin-demo-canvas">
             <img class="margin-demo-frame is-active" src="images/margin_traiding/keyframe_1.jpg" width="1360" height="920" alt="" decoding="async" data-frame="1">
             <img class="margin-demo-frame" src="images/margin_traiding/keyframe_2.jpg" width="1360" height="920" alt="" decoding="async" data-frame="2">
             <img class="margin-demo-frame" src="images/margin_traiding/keyframe_3.jpg" width="1360" height="920" alt="" decoding="async" data-frame="3">
@@ -69,21 +70,24 @@
             <img class="margin-demo-frame" src="images/margin_traiding/keyframe_7.jpg" width="1360" height="920" alt="" decoding="async" data-frame="7">
             <svg class="margin-demo-scroll-art" viewBox="0 0 1360 920" aria-hidden="true">
               <defs>
-                <clipPath id="margin-scroll-window"><rect x="498" y="154" width="363" height="645"/></clipPath>
+                <clipPath id="margin-scroll-window"><rect x="498" y="154" width="363" height="626"/></clipPath>
                 <clipPath id="margin-scroll-upper"><rect x="498" y="154" width="363" height="632"/></clipPath>
                 <clipPath id="margin-scroll-lower"><rect x="498" y="589" width="363" height="209"/></clipPath>
                 <clipPath id="margin-scroll-nav"><rect x="498" y="56" width="363" height="99"/></clipPath>
+                <clipPath id="margin-scroll-footer"><rect x="498" y="780" width="363" height="99"/></clipPath>
               </defs>
               <g clip-path="url(#margin-scroll-window)">
-                <rect x="498" y="154" width="363" height="645" fill="#f6f5f8"/>
+                <rect x="498" y="154" width="363" height="626" fill="#f6f5f8"/>
                 <g class="margin-demo-scroll-content">
                   <image href="images/margin_traiding/keyframe_3.jpg" width="1360" height="920" clip-path="url(#margin-scroll-upper)"/>
                   <g transform="translate(0 197)"><image href="images/margin_traiding/keyframe_4.jpg" width="1360" height="920" clip-path="url(#margin-scroll-lower)"/></g>
                 </g>
               </g>
+              <image href="images/margin_traiding/keyframe_4.jpg" width="1360" height="920" clip-path="url(#margin-scroll-footer)"/>
               <image class="margin-demo-scroll-nav" href="images/margin_traiding/keyframe_4.jpg" width="1360" height="920" clip-path="url(#margin-scroll-nav)" opacity="0"/>
             </svg>
             <span class="margin-demo-tap" aria-hidden="true"></span>
+            </div>
           </div>
           <div class="margin-demo-footer"><figcaption>Подключение маржинальной торговли</figcaption></div>
         </figure>

@@ -50,6 +50,7 @@
 
 .product-cover-picture{display:block;width:100%;flex:none}
 .margin-demo-stage{position:relative;aspect-ratio:1360/920;overflow:hidden;border-radius:32px;background:#c4f64d;isolation:isolate;clip-path:inset(2px round 32px)}
+.margin-demo-canvas{position:absolute;inset:0;width:100%;height:100%}
 .case-section .margin-demo-frame{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;opacity:0;transition:opacity 520ms cubic-bezier(.22,1,.36,1)}
 .case-section .margin-demo-frame.is-active{opacity:1}
 .margin-demo-stage.is-press-transition .margin-demo-frame{transition:none}
@@ -64,7 +65,11 @@
 .margin-demo-footer figcaption{margin:0}
 .margin-demo-stage.is-paused *{animation-play-state:paused!important}
 @keyframes margin-tap{0%{opacity:0;scale:1.2}30%{opacity:.85;scale:.9}55%{opacity:.65;scale:.95}100%{opacity:0;scale:1.35}}
-@media(max-width:760px){.margin-demo-stage{border-radius:20px;clip-path:inset(2px round 20px)}}
+/* Crop the common canvas so frames, scrolling artwork and tap feedback stay aligned. */
+@media(max-width:760px){
+  .margin-demo-stage{aspect-ratio:600/920;border-radius:20px;clip-path:inset(2px round 20px)}
+  .margin-demo-canvas{inset:0 auto 0 50%;width:226.666667%;height:100%;transform:translateX(-50%)}
+}
 @media(prefers-reduced-motion:reduce){.case-section .margin-demo-frame{transition:none}.margin-demo-stage .margin-demo-tap{display:none}}
 @media(max-width:760px){.product-cover-picture{max-width:none}.product-cover-picture .product-cover-art{max-width:none}}
 

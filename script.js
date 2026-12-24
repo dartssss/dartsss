@@ -20,3 +20,27 @@ document.querySelectorAll('.case-image-hover').forEach(image => {
   if (image.complete) markReady();
   else image.addEventListener('load', markReady, { once: true });
 });
+
+// Show desktop preview feedback while touching a card, without delaying its link.
+let pressedCase = null;
+let pressStart = null;
+function clearPressedCase() {
+  pressedCase?.classList.remove('is-touch-pressed');
+  pressedCase = null;
+  pressStart = null;
+}
+document.addEventListener('pointerdown', event => {
+  if (event.pointerType === 'mouse') return;
+  clearPressedCase();
+  pressedCase = event.target.closest('a.case');
+  if (!pressedCase) return;
+  pressStart = { x: event.clientX, y: event.clientY };
+  pressedCase.classList.add('is-touch-pressed');
+}, { passive: true });
+document.addEventListener('pointermove', event => {
+  if (pressStart && Math.hypot(event.clientX - pressStart.x, event.clientY - pressStart.y) > 10) clearPressedCase();
+}, { passive: true });
+['pointerup', 'pointercancel'].forEach(type => document.addEventListener(type, clearPressedCase, { passive: true }));
+window.addEventListener('pagehide', clearPressedCase);
+window.addEventListener('pageshow', clearPressedCase);
+window.addEventListener('blur', clearPressedCase);

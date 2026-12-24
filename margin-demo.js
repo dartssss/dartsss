@@ -62,13 +62,26 @@
   }
   function sync() {
     stage.classList.toggle('is-paused', !running());
-    if (running() && raf === undefined) raf = requestAnimationFrame(tick);
+    if (!running()) {
+      if (raf !== undefined) cancelAnimationFrame(raf);
+      raf = undefined;
+      previous = undefined;
+    } else if (raf === undefined) {
+      raf = requestAnimationFrame(tick);
+    }
   }
   document.addEventListener('visibilitychange', sync);
   new IntersectionObserver(entries => {
-    visible = entries[0].isIntersecting;
+    const entry = entries[entries.length - 1];
+    // Start once half the artwork is in view; keep playing until it leaves.
+    visible = entry.isIntersecting && (visible || entry.intersectionRatio >= 0.5);
+    if (!entry.isIntersecting) {
+      index = 0;
+      elapsed = 0;
+      render();
+    }
     sync();
-  }, { threshold: 0.15 }).observe(stage);
+  }, { threshold: [0, 0.5] }).observe(stage);
   const images = [...stage.querySelectorAll('img')];
   Promise.all(images.map(image => image.decode().catch(() => {}))).then(() => {
     ready = true;
