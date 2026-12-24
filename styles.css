@@ -23,8 +23,12 @@ strong,b,h4,h5,h6{font-weight:500}
 main img{pointer-events:none;-webkit-user-drag:none;user-select:none}
 
 /* Use the card preview as touch feedback instead of Safari's tap overlay. */
-.case{-webkit-tap-highlight-color:transparent}
+*{-webkit-tap-highlight-color:transparent}
 .case.is-touch-pressed .case-arrow,.case:active .case-arrow{background:var(--ink)}
 .case.is-touch-pressed .case-arrow img,.case:active .case-arrow img{transform:rotate(-45deg);filter:brightness(0) invert(1)}
 .case.is-touch-pressed .case-image-hover.is-ready,.case:active .case-image-hover.is-ready{opacity:1}
-@media(hover:none){.case.is-touch-pressed .case-image-hover,.case:active .case-image-hover{transition:none}}
+@media(hover:none){
+  .button:active{background:#eee}
+  .button-primary:active{background:#383838}
+  .navigation>a:not(.button):active{color:var(--ink)}
+}

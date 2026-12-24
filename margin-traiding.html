@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Кейс маржинальной торговли в Уралсиб Инвестициях — исследование, гипотезы, интерфейсы и результаты.">
-  <title>Маржинальная торговля — Дарья Балюк</title>
+  <title>Маржинальная торговля — Дарья Балюк</title>
   <link rel="preload" href="fonts/Gilroy-Medium.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="case.css">
@@ -43,22 +43,22 @@
       <a href="#result" class="case-bar-link" data-target="result" data-label="Результат"><span>Результат</span></a>
     </nav><div class="case-content"><section id="problem" class="case-section">
         <h2>Задача</h2>
-        <p>Добавить маржинальную торговлю в приложение Уралсиб Инвестиции, сохранив ограничения и расчёты торгового терминала.</p>
-        <p>Главная сложность — показать заёмные средства и риски так, чтобы опытные инвесторы могли управлять портфелем, а новички не совершали сделки с плечом незаметно для себя.</p>
+        <p>Добавить маржинальную торговлю в приложение Уралсиб Инвестиции, сохранив ограничения и расчёты торгового терминала.</p>
+        <p>Главная сложность — показать заёмные средства и риски так, чтобы опытные инвесторы могли управлять портфелем, а новички не совершали сделки с плечом незаметно для себя.</p>
       </section>
 <section id="process" class="case-section">
         <h2>Исследование</h2>
-        <p>Изучила механику инструмента через торговлю в приложениях конкурентов: разобрала сценарии, ограничения и пограничные состояния. Для отображения риска рассмотрела прогресс-бар Т-Инвестиций и состояния ликвидного портфеля Альфа-Инвестиций.</p>
-        <figure><img src="images/margin_traiding/ref.png" width="3440" height="2320" alt="Примеры отображения маржинальной торговли у конкурентов" loading="lazy"><figcaption>Референсы для отображения средств и состояния портфеля</figcaption></figure>
+        <p>Изучила механику инструмента через торговлю в приложениях конкурентов: разобрала сценарии, ограничения и корнер-кейсы. Для отображения риска рассмотрела прогресс-бар Т-Инвестиций и состояния ликвидного портфеля Альфа-Инвестиций.</p>
+        <figure><img src="images/margin_traiding/ref.png" width="3440" height="2320" alt="Примеры отображения маржинальной торговли у конкурентов" loading="lazy"><figcaption>Референсы для отображения средств и состояния портфеля</figcaption></figure>
       </section>
 <section id="solution" class="case-section">
         <h2>Решение</h2>
 
         <div>
         <h3>Подключение торговли с плечом</h3>
-        <p>Выделила отдельное подключение с переходом к тестированию и статусом ожидания — чтобы использование заёмных средств было осознанным шагом.</p>
+        <p>Спроектировала флоу подключения с переходом на тестирование.</p>
         </div>
-        <figure class="margin-demo" aria-label="Демонстрация подключения маржинальной торговли">
+        <figure class="margin-demo connection-demo" aria-label="Демонстрация подключения маржинальной торговли">
           <div class="margin-demo-stage" role="img" aria-label="Подключение: выбор пункта, просмотр условий, прокрутка, подключение и экран ожидания">
             <div class="margin-demo-canvas">
             <img class="margin-demo-frame is-active" src="images/margin_traiding/keyframe_1.jpg" width="1360" height="920" alt="" decoding="async" data-frame="1">
@@ -92,26 +92,58 @@
           <div class="margin-demo-footer"><figcaption>Подключение маржинальной торговли</figcaption></div>
         </figure>
         <div>
-        <h3>Управление маржинальной торговлей</h3>
-        <p>В отдельном разделе показала состояние ликвидного портфеля. Статусы и предупреждения объясняют уровень риска и необходимые действия при приближении к критическим значениям.</p>
-        </div>
-        <figure><img src="images/margin_traiding/margin_states.png" width="3440" height="2444" alt="Состояния портфеля и рекомендации по действиям" loading="lazy"><figcaption>Состояния портфеля и рекомендации по действиям</figcaption></figure>
-        <div>
         <h3>Отображение в портфеле</h3>
-        <p>Добавила краткий статус в существующий экран портфеля и переход к подробностям — чтобы отслеживать состояние без открытия отдельного раздела.</p>
+        <p>Добавила виджет с маржиналкой в портфель и переход к подробностям — чтобы отслеживать состояние без открытия отдельного раздела.</p>
         </div>
-        <figure><img src="images/margin_traiding/account.png" width="3440" height="2080" alt="Пользователь в портфеле видит состояние кредитного плеча" loading="lazy"><figcaption>Краткий статус на экране портфеля</figcaption></figure>
+        <figure id="portfolio-account"><div class="portfolio-account-preview"><img src="images/margin_traiding/account.png?v=portrait" width="1360" height="1100" alt="Пользователь в портфеле видит состояние кредитного плеча" loading="lazy"></div><figcaption>Маржинальное кредитование на экране портфеля</figcaption></figure>
+        <div>
+        <h3>Управление маржинальной торговлей</h3>
+        <p>В отдельном разделе показала состояние ликвидного портфеля. Статусы и предупреждения объясняют уровень риска и необходимые действия при приближении к маржин-коллу.</p>
+        </div>
+        <figure id="portfolio-demo" class="margin-demo portfolio-demo" aria-label="Демонстрация изменения состояния портфеля">
+          <div class="margin-demo-stage portfolio-demo-stage" role="img" aria-label="Анимация состояний портфеля: изменение ликвидности, предупреждения и рекомендации по действиям">
+            <div class="margin-demo-canvas">
+              <video class="portfolio-demo-video" width="2406" height="1894" muted loop playsinline preload="metadata" poster="images/margin_traiding/portfolio-states-hq-poster.jpg" disablepictureinpicture disableremoteplayback>
+                <source src="images/margin_traiding/portfolio-states-hq.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+          <div class="margin-demo-footer"><figcaption>Состояния портфеля и рекомендации по действиям</figcaption></div>
+        </figure>
          <div>
         <h3>Торговля</h3>
-        <p>Проработала покупку и продажу с учётом состояния портфеля, имеющихся бумаг и коротких позиций. Добавила предупреждения о сделках с плечом.</p>
+        <p>Проработала покупку и продажу с учётом состояния портфеля, имеющихся бумаг и шортов. Добавила предупреждения о сделках с плечом.</p>
         </div>
-        <figure><img src="images/margin_traiding/buy_sell.png" width="3440" height="3212" alt="Экраны покупки и продажи" loading="lazy"><figcaption>Экраны покупки и продажи</figcaption></figure>
+        <figure id="sell-demo" class="margin-demo sell-demo" aria-label="Демонстрация экрана продажи в шорт">
+          <div class="margin-demo-stage sell-demo-stage" role="img" aria-label="Прокрутка экрана продажи до предупреждения о шорте и итоговой суммы заявки">
+            <div class="margin-demo-canvas">
+              <img class="margin-demo-frame is-active" src="images/margin_traiding/sell_keyframe_1.jpg" width="1360" height="1422" alt="" decoding="async" data-sell-frame="1">
+              <img class="margin-demo-frame" src="images/margin_traiding/sell_keyframe_2.jpg" width="1360" height="1422" alt="" decoding="async" data-sell-frame="2">
+              <svg class="sell-demo-scroll-art" viewBox="0 0 1360 1422" aria-hidden="true">
+                <defs>
+                  <clipPath id="sell-scroll-window"><rect x="408" y="180" width="542" height="1019"/></clipPath>
+                  <clipPath id="sell-scroll-upper"><rect x="408" y="180" width="542" height="1019"/></clipPath>
+                  <clipPath id="sell-scroll-lower"><rect x="408" y="803" width="542" height="396"/></clipPath>
+                  <clipPath id="sell-scroll-nav"><rect x="408" y="178" width="542" height="68"/></clipPath>
+                </defs>
+                <g clip-path="url(#sell-scroll-window)">
+                  <rect x="408" y="180" width="542" height="1019" fill="#f6f5f8"/>
+                  <g class="sell-demo-scroll-content">
+                    <image href="images/margin_traiding/sell_keyframe_1.jpg" width="1360" height="1422" clip-path="url(#sell-scroll-upper)"/>
+                    <g transform="translate(0 396)"><image href="images/margin_traiding/sell_keyframe_2.jpg" width="1360" height="1422" clip-path="url(#sell-scroll-lower)"/></g>
+                  </g>
+                </g>
+                <image class="sell-demo-scroll-nav" href="images/margin_traiding/sell_keyframe_2.jpg" width="1360" height="1422" clip-path="url(#sell-scroll-nav)" opacity="0"/>
+              </svg>
+            </div>
+          </div>
+          <div class="margin-demo-footer"><figcaption>Экран продажи в шорт</figcaption></div>
+        </figure>
       </section>
 <section id="result" class="case-section">
         <h2>Результат</h2>
-        <p>Маржинальная торговля стала доступна в приложении на iOS, Android и PWA: инвесторы могут подключить инструмент, отслеживать состояние портфеля и совершать сделки без перехода в торговый терминал.</p>
-        <p>Интерфейс учитывает ограничения брокера и предупреждает о сделках с плечом и рисках состояния портфеля.</p>
-        <figure><img src="images/margin_traiding/result.png" width="3434" height="1928" alt="Маржинальная торговля в инвестиционном приложении" loading="lazy"><figcaption>Маржинальная торговля в инвестиционном приложении</figcaption></figure>
+        <p>Маржинальная торговля стала доступна в приложении на iOS, Android и PWA: инвесторы могут подключить инструмент, отслеживать состояние портфеля и совершать сделки без перехода в торговый терминал.</p>
+        <p>Интерфейс учитывает ограничения брокера и предупреждает о сделках с плечом и рисках состояния портфеля.</p>
       </section></div></div><section class="other-cases container section" aria-labelledby="other-title"><h2 id="other-title">Другие кейсы</h2><div class="case-grid"><a class="case" href="my-appeals.html" data-metrika-goal="margin_appeal">
           <div class="case-image"><img src="images/appeals.png" alt="Экраны сервиса «Мои обращения»" width="1008" height="944"><img class="case-image-hover" src="images/appeals_hover.png" alt="" aria-hidden="true" width="1008" height="944" loading="lazy" decoding="async"><div class="tags"><span>New feature</span><span>Fintech</span></div><span class="case-arrow" aria-hidden="true"><img src="icons/arrow right.svg" alt="" width="24" height="24"></span></div>
           <h3>Мои обращения</h3><p>Сервис для отслеживания обращений в банк. Улучшение опыта по претензионной работе</p>
