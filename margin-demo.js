@@ -130,7 +130,7 @@ const marginDemoEase = progress => progress * progress * (3 - 2 * progress);
   const navigation = demo.querySelector('.sell-demo-scroll-nav');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const steps = [
-    { position: 0, duration: 2800 },
+    { position: 0, duration: 350 },
     { from: 0, to: 1, duration: 2800 },
     { position: 1, duration: 3200 },
     { from: 1, to: 0, duration: 2800 }
